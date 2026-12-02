@@ -19,7 +19,22 @@ seguinte. Não tinham release no GitHub em 08/10/2026 (só tag e npm): 0.15.5, 0
 de dados pelo `rebuild-cubes.yml`, antes de o produtor migrar para o healthbr-data na
 0.11.0 — são publicações de dados, não do servidor.
 
-## [1.9.0] — não publicada
+## [Não publicado]
+
+Só testes e avaliações — nada muda no pacote nem na superfície. Decisão 59 do `CONTEXT.md`.
+
+### Acrescentado
+
+- As quatro camadas de teste por ferramenta, sobre UMA tabela de casos
+  (`tests/support/tool-cases.ts`, um caso por tool, com conteúdo conferido): guarda de
+  cobertura derivada do `tools/list` (`tests/tool-coverage.test.ts`); os casos contra a
+  fixture congelada dentro do `npm test`, com a régua de tamanho
+  (`tests/tools/tool-cases-fixture.test.ts`); os mesmos casos com o cache ligado contra o canal
+  real de cubos, toda segunda (`tests/live/tools-live.live.test.ts`, `tools-live.yml`); a
+  avaliação de escolha de ferramenta (`evals/run.ts`, API paga, só por ordem do dono) e a de
+  respostas por `claude -p` contra a produção (`npm run eval:answers`).
+
+## [1.9.0] — 2026-12-02
 
 Cinco respostas que pareciam certas e não eram, achadas pela sonda das 12 ferramentas em
 produção em 02/12/2026 (abertura da camada de testes por ferramenta). Nenhuma levantava

@@ -39,7 +39,9 @@
     "tables:check:offline": "node scripts/tables-check.mjs --manifest tests/fixtures/sih/cubes-manifest-excerpt.json",
     "start:http": "node dist/http.js",
     "smoke:http": "node scripts/smoke-http.mjs --fixtures tests/fixtures/sih --baseline baselines/surface-stdio.json",
-    "manifest:lhm": "node scripts/gen-lhm-manifest.mjs"
+    "manifest:lhm": "node scripts/gen-lhm-manifest.mjs",
+    "eval:answers": "npx tsx evals/run-answers.ts",
+    "eval:select": "npx tsx evals/run.ts"
   },
   "keywords": [
     "mcp",
@@ -72,7 +74,9 @@
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "^2.0.0",
+    "@sbissoli/mcp-evals": "^0.3.0",
     "@sbissoli/mcp-surface": "^0.6.0",
+    "@sbissoli/mcp-tool-tests": "^0.2.1",
     "@types/node": "^26.5.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.0",

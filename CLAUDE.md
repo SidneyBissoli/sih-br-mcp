@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Orientação para o Claude Code neste repositório. O **diário de decisões** é o
-`CONTEXT.md` (decisões numeradas 1–58, com o porquê e a medição de cada uma);
+`CONTEXT.md` (decisões numeradas 1–59, com o porquê e a medição de cada uma);
 `docs/` guarda o ADR, os planos e as análises. Este arquivo resume o que é
 preciso saber para mexer no código sem repetir erro já pago — e aponta para lá
 em vez de duplicar. Ao fechar uma decisão nova, ela vai para o `CONTEXT.md`
@@ -115,6 +115,27 @@ sucesso) fica só para o que é deliberado; exceção é erro de verdade
 `Client` do SDK, que reprova contra o schema LISTADO (decisão 50).
 
 ## Testes
+
+**Por ferramenta, as quatro camadas (desde 02/12/2026, decisão 59)**, sobre UMA tabela de
+casos (`tests/support/tool-cases.ts`, `@sbissoli/mcp-tool-tests`):
+
+1. **Guarda de cobertura** — `tests/tool-coverage.test.ts` (no `npm test`): derivada do
+   `tools/list`, reprova tool sem caso, sem consulta de escolha (`evals/fixtures/queries.ts`) ou
+   sem pergunta de resposta (`evals/answers.ts`), e nome citado que não existe mais.
+2. **Ao vivo** — `tests/live/tools-live.live.test.ts`, toda segunda (`tools-live.yml`,
+   `INTEGRATION_TESTS=1`): os casos com o cache LIGADO contra o canal de cubos, disco frio.
+   Canal fora = `::warning title=Fonte indisponível` e a suíte pulada.
+3. **Reprodução** — `tests/tools/tool-cases-fixture.test.ts` (no `npm test`): os mesmos casos
+   contra a fixture congelada, mais a régua de tamanho (~80 mil caracteres). Aqui a "gravação"
+   é a fixture de cubos, não respostas de `fetch` gravadas: o sih lê Parquet, não API.
+4. **Avaliações** — 4a escolha de ferramenta (`npm run eval:select`, API PAGA: nunca rodar nem
+   sugerir sem ordem do dono); 4b respostas (`npm run eval:answers`, `claude -p` contra a
+   produção, na assinatura; relatório em `evals/results/`).
+
+Como o mesmo `check` roda sobre dois dados (fixture e canal), ele afirma RELAÇÕES (estratos
+somam o total, % = parte/todo, taxa = n/pop, região = as UFs dela, ordem do ranking) e FAIXAS
+largas, nunca o número exato. Fixture verde + ao vivo vermelho = o dado publicado mudou.
+**Tool nova:** um caso, uma consulta e uma pergunta — a guarda lista o que falta.
 
 - `tests/` (vitest): rota (`routing`), contrato de saída com forma de cliente
   (`output-contract`), ausência de ano (`ano-ausente`, `ano-ausente-frio`,
