@@ -122,7 +122,7 @@ const definicoes: Tool[] = [
       "Permite agregar por múltiplas dimensões (UF, CID, sexo, idade, raça, ano/mês). " +
       "Raça/cor só existe de 2008 em diante: em 1998–2007 `race` é nulo (ver get_available_years.race_available). " +
       "Série desde 1992: em 1992–1997 o diagnóstico é CID-9 decodificado por tabela (`cid_group` = categoria de 3 dígitos, `cid_chapter` = capítulo CID-10 equivalente; agrupar por `cid_revision` separa 9 e 10 — 1997 tem os dois), " +
-      "`uf` é a UF do ARQUIVO (estabelecimento), não de residência, e `value` é nominal na moeda da época — ver get_available_years (uf_basis, currency) e as `notes` da resposta. " +
+      "onde `uf` é a UF do ARQUIVO (estabelecimento). De 1998 em diante `uf` é a UF de RESIDÊNCIA do paciente (o 'local de residência' do TabNet, não o 'local de internação'): quem mora numa UF e foi internado em outra conta na UF onde mora. `value` é nominal na moeda da época em toda a série — ver get_available_years (uf_basis, currency) e as `notes` da resposta. " +
       "`exclusion` (agrupável) marca as internações fora do universo do % ICSAP do csapAIH (procedimento_obstetrico, parto, longa_permanencia; nula = dentro).",
     inputSchema: {
       type: "object",
@@ -140,7 +140,7 @@ const definicoes: Tool[] = [
         uf: {
           type: "array",
           items: { type: "string" },
-          description: "Lista de UFs (ex: ['SP', 'RJ']). Se omitido, todas.",
+          description: "UFs de RESIDÊNCIA do paciente (do estabelecimento em 1992–1997), ex: ['SP', 'RJ']. Se omitido, todas.",
         },
         cid_chapter: {
           type: "array",
@@ -208,7 +208,7 @@ const definicoes: Tool[] = [
         uf: {
           type: "array",
           items: { type: "string" },
-          description: "UFs para filtrar",
+          description: "UFs de residência do paciente (do estabelecimento em 1992–1997)",
         },
         cid_chapter: {
           type: "integer",
@@ -229,7 +229,7 @@ const definicoes: Tool[] = [
     title: "Comparação entre UFs e regiões",
     description:
       "Compara internações entre UFs ou regiões do Brasil. " +
-      "Gera rankings e identifica variações regionais. Em 1992–1997 `uf` é a UF do arquivo (estabelecimento), não de residência — ver get_available_years.uf_basis e as `notes`.",
+      "Gera rankings e identifica variações regionais. `uf` é a UF de RESIDÊNCIA do paciente de 1998 em diante (não a do hospital); em 1992–1997, a UF do arquivo (estabelecimento) — ver get_available_years.uf_basis e as `notes`.",
     inputSchema: {
       type: "object",
       properties: {
@@ -274,7 +274,7 @@ const definicoes: Tool[] = [
       "Permite filtros por grupo CSAP, UF, município, sexo, idade e raça. " +
       "Raça/cor só existe de 2008 em diante: em 1998–2007 `race` é nulo (ver get_available_years.race_available). " +
       "Série desde 1992: em 1992–1997 a ICSAP vem de lista CID-9 DERIVADA e não oficial (g03 e g05 não comparáveis com 1998+), " +
-      "`uf` é a UF do arquivo e `municipality_code` é nulo — ver get_available_years (icsap_list_revision, uf_basis) e as `notes`. " +
+      "`uf` é a UF do arquivo (estabelecimento) e `municipality_code` é nulo; de 1998 em diante, `uf` e `municipality_code` são os de RESIDÊNCIA do paciente — ver get_available_years (icsap_list_revision, uf_basis) e as `notes`. " +
       "Percentual no universo do pacote R csapAIH por padrão (`universe`): fora do numerador e do denominador as internações por procedimento obstétrico, parto e longa permanência.",
     inputSchema: {
       type: "object",
@@ -287,7 +287,7 @@ const definicoes: Tool[] = [
         uf: {
           type: "array",
           items: { type: "string" },
-          description: "UFs para filtrar",
+          description: "UFs de residência do paciente (do estabelecimento em 1992–1997)",
         },
         municipality_code: {
           type: "string",
@@ -353,7 +353,7 @@ const definicoes: Tool[] = [
         uf: {
           type: "array",
           items: { type: "string" },
-          description: "UFs para calcular",
+          description: "UFs de residência do paciente (do estabelecimento em 1992–1997)",
         },
         municipality_code: {
           type: "string",
@@ -408,7 +408,7 @@ const definicoes: Tool[] = [
         uf: {
           type: "array",
           items: { type: "string" },
-          description: "UFs para filtrar",
+          description: "UFs de residência do paciente (do estabelecimento em 1992–1997)",
         },
         sex: {
           type: "string",
@@ -496,7 +496,7 @@ const definicoes: Tool[] = [
         uf: {
           type: "array",
           items: { type: "string" },
-          description: "UFs para filtrar",
+          description: "UFs de residência do paciente (do estabelecimento em 1992–1997)",
         },
         cid_chapter: {
           type: "array",

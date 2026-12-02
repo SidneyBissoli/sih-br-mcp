@@ -63,7 +63,9 @@ export const SERVER_INSTRUCTIONS =
   "ADMISSION date (DT_INTER), read from the billing months of that year plus the following ones — " +
   "not the billing month; the most recent year is incomplete until its window closes and grows as " +
   "hospitals bill late, and DATASUS re-edits files of past billing months, so every number is the " +
-  "version of the mirror's download (the provenance extraction date), not a final count. Typical flow: get_available_years " +
+  "version of the mirror's download (the provenance extraction date), not a final count. The state and municipality axes " +
+  "are the patient's RESIDENCE from 1998 on (TabNet 'local de residência', not 'local de internação'), and the " +
+  "facility's file state in 1992-1997. Typical flow: get_available_years " +
   "first (which years each cube covers), then get_hospitalizations for counts by cause, place, " +
   "age, sex and race, get_hospitalization_trends for monthly or annual series, " +
   "get_hospitalization_rates and compare_regions for rates; get_icsap, get_icsap_indicators, " +

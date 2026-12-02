@@ -19,9 +19,22 @@ seguinte. Não tinham release no GitHub em 08/10/2026 (só tag e npm): 0.15.5, 0
 de dados pelo `rebuild-cubes.yml`, antes de o produtor migrar para o healthbr-data na
 0.11.0 — são publicações de dados, não do servidor.
 
-## [Não publicado]
+## [1.9.1] — 2026-12-02
 
-Só testes e avaliações — nada muda no pacote nem na superfície. Decisão 59 do `CONTEXT.md`.
+Texto, não número: as descrições passam a dizer, sem ambiguidade, que o eixo `uf` é a UF de
+RESIDÊNCIA do paciente de 1998 em diante. Decisão 60 do `CONTEXT.md`.
+
+### Corrigido
+
+- `get_hospitalizations` dizia "`uf` é a UF do ARQUIVO (estabelecimento), não de residência"
+  numa frase que também falava de `value` (válido na série inteira) — lida de corrido, valia
+  para todos os anos, e o contrário é o certo: de 1998 em diante o cubo agrupa por
+  `MUNIC_RES`. Reescritas as descrições de `get_hospitalizations`, `compare_regions` e
+  `get_icsap`, os seis parâmetros `uf` de entrada e as instruções do servidor (o "local de
+  residência" do TabNet, não o "local de internação").
+
+As quatro camadas de teste por ferramenta (abaixo) entraram no master antes desta versão,
+sem release própria — decisão 59.
 
 ### Acrescentado
 
