@@ -19,6 +19,15 @@ seguinte. Não tinham release no GitHub em 08/10/2026 (só tag e npm): 0.15.5, 0
 de dados pelo `rebuild-cubes.yml`, antes de o produtor migrar para o healthbr-data na
 0.11.0 — são publicações de dados, não do servidor.
 
+## [Não publicado]
+
+### Interno
+
+- A guarda de cobertura e o catálogo da avaliação de escolha passam a ser as peças do commons
+  (`problemasDeCobertura` do `@sbissoli/mcp-tool-tests` 0.3.0, `catalogFromToolList` do
+  `@sbissoli/mcp-evals` 0.4.0), no lugar das versões escritas aqui em 02/12 — que existiam porque
+  o commons não tinha as duas peças. Só testes; nada muda no pacote.
+
 ## [1.9.1] — 2026-12-02
 
 Texto, não número: as descrições passam a dizer, sem ambiguidade, que o eixo `uf` é a UF de
