@@ -19,7 +19,22 @@ seguinte. Não tinham release no GitHub em 08/10/2026 (só tag e npm): 0.15.5, 0
 de dados pelo `rebuild-cubes.yml`, antes de o produtor migrar para o healthbr-data na
 0.11.0 — são publicações de dados, não do servidor.
 
-## [Não publicado]
+## [1.8.4] — 2026-12-02
+
+Versão de manutenção: nenhuma ferramenta, esquema ou resposta muda além do número da
+versão na citação (o golden das ferramentas foi regravado com 30 diferenças, todas a
+versão). Existe para levar ao contêiner a telemetria abaixo, que estava no master desde
+01/12 e só vai ao ar com tag.
+
+### Segurança
+
+- `cross-spawn` 7.0.6 → 7.1.2 no lockfile (aviso crítico GHSA-ghv9-86vm-4v8m, injeção de
+  comando no Windows ao disparar arquivos batch). Chega pelo `@modelcontextprotocol/client`, que
+  só os testes usam; o pacote publicado não o leva.
+
+### Dependências
+
+- `@sbissoli/mcp-upstream` 0.5.1 → 0.5.2, `vite`, `vitest` e grupos de minor/patch (Dependabot).
 
 ### Alterado
 
@@ -29,7 +44,7 @@ de dados pelo `rebuild-cubes.yml`, antes de o produtor migrar para o healthbr-da
   do protocolo 2026-07-28 deixa o stream aberto, e a leitura em `waitUntil` era cancelada pela
   Cloudflare, perdendo a linha de telemetria. `worker/src/envelope.ts` vira adaptador (a regra de
   classe daqui — a classe do `_meta` vence a frase — ligada ao pacote, mesmos nomes); os testes do
-  envelope passam sem alteração. Só o Worker muda; vai ao ar com a próxima versão.
+  envelope passam sem alteração. Só o Worker muda.
 
 ## [1.8.3] — 2026-11-15
 
