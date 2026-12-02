@@ -1,16 +1,16 @@
 /**
  * Catálogo vivo para a avaliação de escolha de ferramenta (`@sbissoli/mcp-evals`, camada 4a).
  *
- * Os irmãos extraem o catálogo rodando o `registerAll` num servidor que só grava registros — o
- * extrator converte esquemas ZOD. O sih anuncia esquemas JSON escritos à mão (decisão 39), que o
- * extrator não lê; por isso o catálogo sai direto da lista `tools` de `src/tools.ts`, a MESMA que o
- * `createServer` registra, com o `inputSchema` exatamente como `tools/list` o publica.
+ * O sih anuncia esquemas JSON escritos à mão (decisão 39), que o `buildCatalog` (zod) não lê; o
+ * catálogo sai da lista `tools` de `src/tools.ts` — a MESMA que o `createServer` registra — pelo
+ * `catalogFromToolList`, que também exige a partição das áreas: tool sem área ou área de tool que
+ * não existe lança com a lista.
  */
 
-import type { Catalog, CatalogTool } from "@sbissoli/mcp-evals";
+import { catalogFromToolList } from "@sbissoli/mcp-evals";
 import { tools } from "../src/tools.js";
 
-/** Área de cada tool — uma PARTIÇÃO (o teste offline exige que cubra todas, sem sobra). */
+/** Área de cada tool — uma PARTIÇÃO, exigida pelo `catalogFromToolList`. */
 export const AREA_BY_TOOL: Record<string, string> = {
   get_hospitalizations: "internacoes",
   get_hospitalization_trends: "internacoes",
@@ -26,20 +26,4 @@ export const AREA_BY_TOOL: Record<string, string> = {
   get_available_years: "metadados",
 };
 
-const lista: CatalogTool[] = tools.map((t) => ({
-  name: t.name,
-  description: t.description ?? "",
-  area: AREA_BY_TOOL[t.name] ?? "sih",
-  inputSchema: {
-    type: "object",
-    properties: (t.inputSchema.properties ?? {}) as Record<string, unknown>,
-    required: (t.inputSchema.required ?? []) as string[],
-    additionalProperties: false,
-  },
-}));
-
-export const CATALOG: Catalog = {
-  tools: lista,
-  toolNames: new Set(lista.map((t) => t.name)),
-  areaByName: new Map(lista.map((t) => [t.name, t.area])),
-};
+export const CATALOG = catalogFromToolList(tools, { areaByTool: AREA_BY_TOOL });
