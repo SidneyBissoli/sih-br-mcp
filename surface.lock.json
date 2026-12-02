@@ -1,8 +1,8 @@
 {
   "$comentario": "Impressão digital da superfície (@sbissoli/mcp-surface). Não editar à mão: `npm run surface:lock` regrava, e só aceita superfície nova sob versão nova.",
   "declarada": {
-    "versao": "1.9.0",
-    "sha256": "3a1539c2a9144506dcd2c3d61ab2aa25b9928dc386c31e48347ebed607d5a15f",
+    "versao": "1.9.1",
+    "sha256": "351511b853299d9cc93db63a0686453b825a4426327c8e2eefec6a8b5db525b2",
     "conteudo": {
       "initialize": {
         "capabilities": {
@@ -10,7 +10,7 @@
             "listChanged": true
           }
         },
-        "instructions": "Brazilian hospital admissions from DATASUS SIH/SUS (AIH records, 1992-2025), read from pre-aggregated public cubes of the healthbr-data Parquet mirror, never from the FTP or TabNet: causes by ICD-10 chapter and group (ICD-9 before 1998), monthly series, ambulatory care sensitive conditions (ICSAP, the Brazilian list) and crude, age-specific or age-standardized rates per 100,000 by state and municipality. Every stratum carries admissions, length of stay, amount paid by SUS and deaths; every response carries a provenance block with the data vintage and the citation. Years and months are those of the ADMISSION date (DT_INTER), read from the billing months of that year plus the following ones — not the billing month; the most recent year is incomplete until its window closes and grows as hospitals bill late, and DATASUS re-edits files of past billing months, so every number is the version of the mirror's download (the provenance extraction date), not a final count. Typical flow: get_available_years first (which years each cube covers), then get_hospitalizations for counts by cause, place, age, sex and race, get_hospitalization_trends for monthly or annual series, get_hospitalization_rates and compare_regions for rates; get_icsap, get_icsap_indicators, rank_csap_groups and compare_icsap_trends for ICSAP; list_cid_chapters, list_csap_groups and classify_as_csap resolve codes and groups before querying. Do not use this server for individual AIH records, for variables the cubes do not carry (procedure performed, facility CNES, secondary diagnosis) or for other DATASUS systems (SIM, SINASC, SIA, SINAN): use microdatasus, PySUS or the healthbr-data mirror for those.",
+        "instructions": "Brazilian hospital admissions from DATASUS SIH/SUS (AIH records, 1992-2025), read from pre-aggregated public cubes of the healthbr-data Parquet mirror, never from the FTP or TabNet: causes by ICD-10 chapter and group (ICD-9 before 1998), monthly series, ambulatory care sensitive conditions (ICSAP, the Brazilian list) and crude, age-specific or age-standardized rates per 100,000 by state and municipality. Every stratum carries admissions, length of stay, amount paid by SUS and deaths; every response carries a provenance block with the data vintage and the citation. Years and months are those of the ADMISSION date (DT_INTER), read from the billing months of that year plus the following ones — not the billing month; the most recent year is incomplete until its window closes and grows as hospitals bill late, and DATASUS re-edits files of past billing months, so every number is the version of the mirror's download (the provenance extraction date), not a final count. The state and municipality axes are the patient's RESIDENCE from 1998 on (TabNet 'local de residência', not 'local de internação'), and the facility's file state in 1992-1997. Typical flow: get_available_years first (which years each cube covers), then get_hospitalizations for counts by cause, place, age, sex and race, get_hospitalization_trends for monthly or annual series, get_hospitalization_rates and compare_regions for rates; get_icsap, get_icsap_indicators, rank_csap_groups and compare_icsap_trends for ICSAP; list_cid_chapters, list_csap_groups and classify_as_csap resolve codes and groups before querying. Do not use this server for individual AIH records, for variables the cubes do not carry (procedure performed, facility CNES, secondary diagnosis) or for other DATASUS systems (SIM, SINASC, SIA, SINAN): use microdatasus, PySUS or the healthbr-data mirror for those.",
         "protocolVersion": "2025-06-18",
         "serverInfo": {
           "icons": [
@@ -893,7 +893,7 @@
             "openWorldHint": false,
             "readOnlyHint": true
           },
-          "description": "Compara internações entre UFs ou regiões do Brasil. Gera rankings e identifica variações regionais. Em 1992–1997 `uf` é a UF do arquivo (estabelecimento), não de residência — ver get_available_years.uf_basis e as `notes`.",
+          "description": "Compara internações entre UFs ou regiões do Brasil. Gera rankings e identifica variações regionais. `uf` é a UF de RESIDÊNCIA do paciente de 1998 em diante (não a do hospital); em 1992–1997, a UF do arquivo (estabelecimento) — ver get_available_years.uf_basis e as `notes`.",
           "inputSchema": {
             "additionalProperties": false,
             "properties": {
@@ -2149,7 +2149,7 @@
                 "type": "string"
               },
               "uf": {
-                "description": "UFs para filtrar",
+                "description": "UFs de residência do paciente (do estabelecimento em 1992–1997)",
                 "items": {
                   "type": "string"
                 },
@@ -2339,7 +2339,7 @@
                         "type": "string"
                       },
                       "uf": {
-                        "description": "UFs para filtrar",
+                        "description": "UFs de residência do paciente (do estabelecimento em 1992–1997)",
                         "items": {
                           "type": "string"
                         },
@@ -2831,7 +2831,7 @@
                 "type": "string"
               },
               "uf": {
-                "description": "UFs para filtrar",
+                "description": "UFs de residência do paciente (do estabelecimento em 1992–1997)",
                 "items": {
                   "type": "string"
                 },
@@ -3252,7 +3252,7 @@
             "openWorldHint": false,
             "readOnlyHint": true
           },
-          "description": "Consulta dados de internações hospitalares do SUS com filtros flexíveis. Permite agregar por múltiplas dimensões (UF, CID, sexo, idade, raça, ano/mês). Raça/cor só existe de 2008 em diante: em 1998–2007 `race` é nulo (ver get_available_years.race_available). Série desde 1992: em 1992–1997 o diagnóstico é CID-9 decodificado por tabela (`cid_group` = categoria de 3 dígitos, `cid_chapter` = capítulo CID-10 equivalente; agrupar por `cid_revision` separa 9 e 10 — 1997 tem os dois), `uf` é a UF do ARQUIVO (estabelecimento), não de residência, e `value` é nominal na moeda da época — ver get_available_years (uf_basis, currency) e as `notes` da resposta. `exclusion` (agrupável) marca as internações fora do universo do % ICSAP do csapAIH (procedimento_obstetrico, parto, longa_permanencia; nula = dentro).",
+          "description": "Consulta dados de internações hospitalares do SUS com filtros flexíveis. Permite agregar por múltiplas dimensões (UF, CID, sexo, idade, raça, ano/mês). Raça/cor só existe de 2008 em diante: em 1998–2007 `race` é nulo (ver get_available_years.race_available). Série desde 1992: em 1992–1997 o diagnóstico é CID-9 decodificado por tabela (`cid_group` = categoria de 3 dígitos, `cid_chapter` = capítulo CID-10 equivalente; agrupar por `cid_revision` separa 9 e 10 — 1997 tem os dois), onde `uf` é a UF do ARQUIVO (estabelecimento). De 1998 em diante `uf` é a UF de RESIDÊNCIA do paciente (o 'local de residência' do TabNet, não o 'local de internação'): quem mora numa UF e foi internado em outra conta na UF onde mora. `value` é nominal na moeda da época em toda a série — ver get_available_years (uf_basis, currency) e as `notes` da resposta. `exclusion` (agrupável) marca as internações fora do universo do % ICSAP do csapAIH (procedimento_obstetrico, parto, longa_permanencia; nula = dentro).",
           "inputSchema": {
             "additionalProperties": false,
             "properties": {
@@ -3323,7 +3323,7 @@
                 "type": "string"
               },
               "uf": {
-                "description": "Lista de UFs (ex: ['SP', 'RJ']). Se omitido, todas.",
+                "description": "UFs de RESIDÊNCIA do paciente (do estabelecimento em 1992–1997), ex: ['SP', 'RJ']. Se omitido, todas.",
                 "items": {
                   "type": "string"
                 },
@@ -3549,7 +3549,7 @@
                     "type": "string"
                   },
                   "uf": {
-                    "description": "Lista de UFs (ex: ['SP', 'RJ']). Se omitido, todas.",
+                    "description": "UFs de RESIDÊNCIA do paciente (do estabelecimento em 1992–1997), ex: ['SP', 'RJ']. Se omitido, todas.",
                     "items": {
                       "type": "string"
                     },
@@ -3893,7 +3893,7 @@
             "openWorldHint": false,
             "readOnlyHint": true
           },
-          "description": "Consulta internações por Condições Sensíveis à Atenção Primária (ICSAP). Permite filtros por grupo CSAP, UF, município, sexo, idade e raça. Raça/cor só existe de 2008 em diante: em 1998–2007 `race` é nulo (ver get_available_years.race_available). Série desde 1992: em 1992–1997 a ICSAP vem de lista CID-9 DERIVADA e não oficial (g03 e g05 não comparáveis com 1998+), `uf` é a UF do arquivo e `municipality_code` é nulo — ver get_available_years (icsap_list_revision, uf_basis) e as `notes`. Percentual no universo do pacote R csapAIH por padrão (`universe`): fora do numerador e do denominador as internações por procedimento obstétrico, parto e longa permanência.",
+          "description": "Consulta internações por Condições Sensíveis à Atenção Primária (ICSAP). Permite filtros por grupo CSAP, UF, município, sexo, idade e raça. Raça/cor só existe de 2008 em diante: em 1998–2007 `race` é nulo (ver get_available_years.race_available). Série desde 1992: em 1992–1997 a ICSAP vem de lista CID-9 DERIVADA e não oficial (g03 e g05 não comparáveis com 1998+), `uf` é a UF do arquivo (estabelecimento) e `municipality_code` é nulo; de 1998 em diante, `uf` e `municipality_code` são os de RESIDÊNCIA do paciente — ver get_available_years (icsap_list_revision, uf_basis) e as `notes`. Percentual no universo do pacote R csapAIH por padrão (`universe`): fora do numerador e do denominador as internações por procedimento obstétrico, parto e longa permanência.",
           "inputSchema": {
             "additionalProperties": false,
             "properties": {
@@ -3949,7 +3949,7 @@
                 "type": "string"
               },
               "uf": {
-                "description": "UFs para filtrar",
+                "description": "UFs de residência do paciente (do estabelecimento em 1992–1997)",
                 "items": {
                   "type": "string"
                 },
@@ -4151,7 +4151,7 @@
                     "type": "string"
                   },
                   "uf": {
-                    "description": "UFs para filtrar",
+                    "description": "UFs de residência do paciente (do estabelecimento em 1992–1997)",
                     "items": {
                       "type": "string"
                     },
@@ -4551,7 +4551,7 @@
                 "type": "string"
               },
               "uf": {
-                "description": "UFs para calcular",
+                "description": "UFs de residência do paciente (do estabelecimento em 1992–1997)",
                 "items": {
                   "type": "string"
                 },
@@ -5715,7 +5715,7 @@
                 "type": "string"
               },
               "uf": {
-                "description": "UFs para filtrar",
+                "description": "UFs de residência do paciente (do estabelecimento em 1992–1997)",
                 "items": {
                   "type": "string"
                 },
