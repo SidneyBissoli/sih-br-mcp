@@ -19,6 +19,18 @@ seguinte. Não tinham release no GitHub em 08/10/2026 (só tag e npm): 0.15.5, 0
 de dados pelo `rebuild-cubes.yml`, antes de o produtor migrar para o healthbr-data na
 0.11.0 — são publicações de dados, não do servidor.
 
+## [Não publicado]
+
+### Alterado
+
+- **A leitura do envelope para a telemetria passa a vir do `@sbissoli/mcp-telemetry` 0.1.0**
+  (mcp-br-commons): os sete servidores copiavam este `worker/src/envelope.ts` (nascido aqui), e as
+  cópias divergiam. Ganha o PRAZO da leitura medido no senado em 01/12/2026: o `subscriptions/listen`
+  do protocolo 2026-07-28 deixa o stream aberto, e a leitura em `waitUntil` era cancelada pela
+  Cloudflare, perdendo a linha de telemetria. `worker/src/envelope.ts` vira adaptador (a regra de
+  classe daqui — a classe do `_meta` vence a frase — ligada ao pacote, mesmos nomes); os testes do
+  envelope passam sem alteração. Só o Worker muda; vai ao ar com a próxima versão.
+
 ## [1.8.3] — 2026-11-15
 
 Versão só de segurança: nenhuma ferramenta, esquema ou resposta muda além do número
