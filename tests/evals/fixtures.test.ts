@@ -1,6 +1,6 @@
 /**
  * Sinal offline da avaliação de escolha de ferramenta (4a): as consultas validadas contra o catálogo
- * VIVO (a mesma lista `tools` que o `createServer` registra) e a partição de áreas completa. Renomear
+ * VIVO (a mesma lista `tools` que o `createServer` registra). Renomear
  * ou remover uma tool quebra aqui na hora — sem rede, sem modelo.
  */
 
@@ -10,10 +10,7 @@ import { AREA_BY_TOOL, CATALOG } from "../../evals/catalog.js";
 import { FIXTURES } from "../../evals/fixtures/queries.js";
 
 describe("catálogo da avaliação", () => {
-  it("a partição de áreas cobre toda tool, sem sobra", () => {
-    expect(Object.keys(AREA_BY_TOOL).sort()).toEqual([...CATALOG.toolNames].sort());
-  });
-
+  // A partição das áreas é exigida pelo `catalogFromToolList` ao montar o CATALOG.
   it("toda tool tem descrição (o único sinal do modelo para escolher)", () => {
     for (const t of CATALOG.tools) expect(t.description.length, t.name).toBeGreaterThan(40);
   });
