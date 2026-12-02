@@ -371,17 +371,17 @@ const porAno = (valor: Schema, description: string): Schema => mapa(valor, `${de
 
 const get_available_years: Corpo = {
   description:
-    "Anos com cubo local, o que cada ano carrega (revisão da CID, raça/cor, município, moeda, universo ICSAP), cobertura da população, canal de cubos e frescor",
+    "Anos que as ferramentas respondem, o que cada ano carrega (revisão da CID, raça/cor, município, moeda, universo ICSAP), cobertura da população, canal de cubos e frescor",
   properties: {
-    years: listaDeNumeros("Anos com cubos Parquet presentes localmente"),
+    years: listaDeNumeros("Anos que as ferramentas respondem: publicados no canal (baixados sob demanda) mais os já em cache"),
     data_range: obj(
       {
-        first_year: num("Primeiro ano local; ausente quando não há cubo"),
-        last_year: num("Último ano local; ausente quando não há cubo"),
+        first_year: num("Primeiro ano disponível; ausente quando não há nenhum"),
+        last_year: num("Último ano disponível; ausente quando não há nenhum"),
         total_years: num("Quantos anos"),
       },
       ["total_years"],
-      "Intervalo dos anos locais",
+      "Intervalo dos anos disponíveis",
     ),
     note: str("Aviso sobre o que `years` significa"),
     race_available: porAno(bool("true quando o cubo tem raça/cor"), "Raça/cor disponível"),
@@ -435,6 +435,7 @@ const get_available_years: Corpo = {
         base_url: str("URL do canal público de cubos"),
         published_years: listaDeNumeros("Anos publicados no manifesto do canal"),
         cache_dir: strOuNulo("Pasta do cache local; null quando desligado"),
+        cached_years: listaDeNumeros("Anos com cubo já no cache local (os demais publicados são baixados na primeira consulta)"),
         manifest_source: enumDe(["remote", "disk", "none", "disabled"], "De onde veio o manifesto"),
         manifest_generated_at: strOuNulo("Quando o manifesto foi gerado; null sem manifesto"),
         note: str("Como o cache baixa os anos pedidos"),
@@ -601,15 +602,17 @@ const get_hospitalization_trends: Corpo = {
 };
 
 const compare_regions: Corpo = {
-  description: "Ranking de UFs por internações ou óbitos; `error` quando nenhum ano pedido tem dado",
+  description: "Ranking de UFs ou de regiões por internações ou óbitos; `error` quando nenhum ano pedido tem dado",
   properties: {
-    compare_by: enumDe(["uf", "region"], "Eixo da comparação (hoje ambos agrupam por UF)"),
+    compare_by: enumDe(["uf", "region"], "Eixo da comparação: UF ou região (soma das UFs da região)"),
     metric: enumDe(["n", "deaths"], "Métrica que ordena o ranking"),
     ranking: lista(
       obj(
         {
           rank: num("Posição, 1 = maior"),
-          uf: str("UF"),
+          uf: str("UF; por região, as UFs da região separadas por vírgula"),
+          region: str("Código da região (N, NE, SE, S, CO); só quando compare_by = region"),
+          region_name: str("Nome da região; só quando compare_by = region"),
           n_hospitalizations: num("Internações"),
           deaths: num("Óbitos"),
           mortality_rate: num("Óbitos / internações × 100, duas casas"),

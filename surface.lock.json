@@ -1,8 +1,8 @@
 {
   "$comentario": "Impressão digital da superfície (@sbissoli/mcp-surface). Não editar à mão: `npm run surface:lock` regrava, e só aceita superfície nova sob versão nova.",
   "declarada": {
-    "versao": "1.8.1",
-    "sha256": "5e54f2d064db92f93806c9d4afd542217c58129a4416a581f28566323b88ad50",
+    "versao": "1.9.0",
+    "sha256": "3a1539c2a9144506dcd2c3d61ab2aa25b9928dc386c31e48347ebed607d5a15f",
     "conteudo": {
       "initialize": {
         "capabilities": {
@@ -953,7 +953,7 @@
                 ]
               }
             ],
-            "description": "Ranking de UFs por internações ou óbitos; `error` quando nenhum ano pedido tem dado",
+            "description": "Ranking de UFs ou de regiões por internações ou óbitos; `error` quando nenhum ano pedido tem dado",
             "properties": {
               "attribution": {
                 "description": "URLs canônicas das fontes desta resposta (lista de atribuição)",
@@ -970,7 +970,7 @@
                 "type": "array"
               },
               "compare_by": {
-                "description": "Eixo da comparação (hoje ambos agrupam por UF)",
+                "description": "Eixo da comparação: UF ou região (soma das UFs da região)",
                 "enum": [
                   "uf",
                   "region"
@@ -1245,8 +1245,16 @@
                       "description": "Posição, 1 = maior",
                       "type": "number"
                     },
+                    "region": {
+                      "description": "Código da região (N, NE, SE, S, CO); só quando compare_by = region",
+                      "type": "string"
+                    },
+                    "region_name": {
+                      "description": "Nome da região; só quando compare_by = region",
+                      "type": "string"
+                    },
                     "uf": {
-                      "description": "UF",
+                      "description": "UF; por região, as UFs da região separadas por vírgula",
                       "type": "string"
                     }
                   },
@@ -1303,7 +1311,7 @@
             "openWorldHint": false,
             "readOnlyHint": true
           },
-          "description": "Retorna os anos disponíveis nos dados do SIH-SUS carregados e o frescor dos cubos em relação ao espelho healthbr-data (`freshness.status`: current, stale, unknown, pending ou disabled; quando stale, lista por ano as partições reeditadas pelo MS, regeneradas, retiradas ou novas na janela). Por ano, o que muda entre as eras do SIH: `race_available` (raça/cor só de 2008), `cid_revision` (9 = CID-9 de 6 dígitos em 1992–1997, 10 = CID-10; 1997 tem as duas), `icsap_list_revision` (cid9-derivada, não oficial, em 1992–1997), `uf_basis` (arquivo em 1992–1997, residencia de 1998), `municipality_available`, `currency` e `records_date_imputed`.",
+          "description": "Retorna os anos que as ferramentas respondem (todos os publicados no canal de cubos, baixados sob demanda) e o frescor dos cubos em relação ao espelho healthbr-data (`freshness.status`: current, stale, unknown, pending ou disabled; quando stale, lista por ano as partições reeditadas pelo MS, regeneradas, retiradas ou novas na janela). Por ano, o que muda entre as eras do SIH: `race_available` (raça/cor só de 2008), `cid_revision` (9 = CID-9 de 6 dígitos em 1992–1997, 10 = CID-10; 1997 tem as duas), `icsap_list_revision` (cid9-derivada, não oficial, em 1992–1997), `uf_basis` (arquivo em 1992–1997, residencia de 1998), `municipality_available`, `currency` e `records_date_imputed`.",
           "inputSchema": {
             "additionalProperties": false,
             "properties": {},
@@ -1342,7 +1350,7 @@
                 ]
               }
             ],
-            "description": "Anos com cubo local, o que cada ano carrega (revisão da CID, raça/cor, município, moeda, universo ICSAP), cobertura da população, canal de cubos e frescor",
+            "description": "Anos que as ferramentas respondem, o que cada ano carrega (revisão da CID, raça/cor, município, moeda, universo ICSAP), cobertura da população, canal de cubos e frescor",
             "properties": {
               "attribution": {
                 "description": "URLs canônicas das fontes desta resposta (lista de atribuição)",
@@ -1418,6 +1426,13 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "cached_years": {
+                    "description": "Anos com cubo já no cache local (os demais publicados são baixados na primeira consulta)",
+                    "items": {
+                      "type": "number"
+                    },
+                    "type": "array"
                   },
                   "enabled": {
                     "description": "false quando o cache de cubos está desligado",
@@ -1506,14 +1521,14 @@
               },
               "data_range": {
                 "additionalProperties": false,
-                "description": "Intervalo dos anos locais",
+                "description": "Intervalo dos anos disponíveis",
                 "properties": {
                   "first_year": {
-                    "description": "Primeiro ano local; ausente quando não há cubo",
+                    "description": "Primeiro ano disponível; ausente quando não há nenhum",
                     "type": "number"
                   },
                   "last_year": {
-                    "description": "Último ano local; ausente quando não há cubo",
+                    "description": "Último ano disponível; ausente quando não há nenhum",
                     "type": "number"
                   },
                   "total_years": {
@@ -2030,7 +2045,7 @@
                 "type": "object"
               },
               "years": {
-                "description": "Anos com cubos Parquet presentes localmente",
+                "description": "Anos que as ferramentas respondem: publicados no canal (baixados sob demanda) mais os já em cache",
                 "items": {
                   "type": "number"
                 },
@@ -3282,7 +3297,7 @@
                 "type": "boolean"
               },
               "limit": {
-                "description": "Limitar número de resultados",
+                "description": "Quantas linhas devolver, das maiores em internações; o `summary` soma o recorte inteiro, não só as linhas devolvidas",
                 "type": "integer"
               },
               "month": {
@@ -3508,7 +3523,7 @@
                     "type": "boolean"
                   },
                   "limit": {
-                    "description": "Limitar número de resultados",
+                    "description": "Quantas linhas devolver, das maiores em internações; o `summary` soma o recorte inteiro, não só as linhas devolvidas",
                     "type": "integer"
                   },
                   "month": {

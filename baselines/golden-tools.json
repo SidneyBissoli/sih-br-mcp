@@ -514,7 +514,7 @@
         "last_year": 2023,
         "total_years": 1
       },
-      "note": "Anos com dados Parquet disponíveis",
+      "note": "Anos que as ferramentas respondem: os publicados no canal de cubos, baixados sob demanda, mais os já em cache (cubes_channel.cached_years).",
       "race_available": {
         "2023": true
       },
@@ -604,7 +604,10 @@
         "base_url": "https://data.sidneybissoli.com/sih/cubos/",
         "published_years": [],
         "cache_dir": null,
-        "manifest_source": "disabled"
+        "manifest_source": "disabled",
+        "cached_years": [
+          2023
+        ]
       },
       "freshness": {
         "status": "disabled",
@@ -622,7 +625,7 @@
         "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
         "retrieved_at": "2026-03-09T03:05:34Z",
         "retrieval": null,
-        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
         "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
         "derived": true,
         "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -787,7 +790,7 @@
         "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
         "retrieved_at": "2026-03-09T03:05:34Z",
         "retrieval": null,
-        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
         "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
         "derived": true,
         "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -816,32 +819,18 @@
     "result": {
       "data": [
         {
+          "uf": "RR",
+          "n_hospitalizations": 48349,
+          "total_days": 310951,
+          "total_value": 45757964.97,
+          "deaths": 1479
+        },
+        {
           "uf": "AM",
           "n_hospitalizations": 117,
           "total_days": 1368,
           "total_value": 214379.62,
           "deaths": 5
-        },
-        {
-          "uf": "CE",
-          "n_hospitalizations": 2,
-          "total_days": 15,
-          "total_value": 2327,
-          "deaths": 1
-        },
-        {
-          "uf": "GO",
-          "n_hospitalizations": 1,
-          "total_days": 1,
-          "total_value": 645.97,
-          "deaths": 0
-        },
-        {
-          "uf": "MA",
-          "n_hospitalizations": 2,
-          "total_days": 14,
-          "total_value": 2156.46,
-          "deaths": 0
         },
         {
           "uf": "MG",
@@ -851,24 +840,38 @@
           "deaths": 0
         },
         {
-          "uf": "PB",
-          "n_hospitalizations": 1,
-          "total_days": 11,
-          "total_value": 5571.47,
-          "deaths": 0
+          "uf": "CE",
+          "n_hospitalizations": 2,
+          "total_days": 15,
+          "total_value": 2327,
+          "deaths": 1
         },
         {
-          "uf": "RR",
-          "n_hospitalizations": 48349,
-          "total_days": 310951,
-          "total_value": 45757964.97,
-          "deaths": 1479
+          "uf": "MA",
+          "n_hospitalizations": 2,
+          "total_days": 14,
+          "total_value": 2156.46,
+          "deaths": 0
         },
         {
           "uf": "SP",
           "n_hospitalizations": 2,
           "total_days": 6,
           "total_value": 634.51,
+          "deaths": 0
+        },
+        {
+          "uf": "GO",
+          "n_hospitalizations": 1,
+          "total_days": 1,
+          "total_value": 645.97,
+          "deaths": 0
+        },
+        {
+          "uf": "PB",
+          "n_hospitalizations": 1,
+          "total_days": 11,
+          "total_value": 5571.47,
           "deaths": 0
         }
       ],
@@ -895,7 +898,7 @@
         "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
         "retrieved_at": "2026-03-09T03:05:34Z",
         "retrieval": null,
-        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
         "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
         "derived": true,
         "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -958,7 +961,7 @@
         "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
         "retrieved_at": "2026-03-09T03:05:34Z",
         "retrieval": null,
-        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
         "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
         "derived": true,
         "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -1164,7 +1167,7 @@
         "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
         "retrieved_at": "2026-03-09T03:05:34Z",
         "retrieval": null,
-        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
         "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
         "derived": true,
         "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -1195,75 +1198,11 @@
       "data": [
         {
           "cid_revision": 10,
-          "cid_chapter": 1,
-          "n_hospitalizations": 2647,
-          "total_days": 31550,
-          "total_value": 4176159.84,
-          "deaths": 192
-        },
-        {
-          "cid_revision": 10,
-          "cid_chapter": 2,
-          "n_hospitalizations": 1431,
-          "total_days": 8478,
-          "total_value": 1936755.85,
-          "deaths": 151
-        },
-        {
-          "cid_revision": 10,
-          "cid_chapter": 3,
-          "n_hospitalizations": 322,
-          "total_days": 3662,
-          "total_value": 275819.45,
-          "deaths": 9
-        },
-        {
-          "cid_revision": 10,
-          "cid_chapter": 4,
-          "n_hospitalizations": 953,
-          "total_days": 12124,
-          "total_value": 1069741.28,
-          "deaths": 41
-        },
-        {
-          "cid_revision": 10,
-          "cid_chapter": 5,
-          "n_hospitalizations": 222,
-          "total_days": 3306,
-          "total_value": 32439.92,
+          "cid_chapter": 15,
+          "n_hospitalizations": 13496,
+          "total_days": 45769,
+          "total_value": 7583552.98,
           "deaths": 4
-        },
-        {
-          "cid_revision": 10,
-          "cid_chapter": 6,
-          "n_hospitalizations": 479,
-          "total_days": 4729,
-          "total_value": 834114.82,
-          "deaths": 28
-        },
-        {
-          "cid_revision": 10,
-          "cid_chapter": 7,
-          "n_hospitalizations": 49,
-          "total_days": 226,
-          "total_value": 36435.46,
-          "deaths": 0
-        },
-        {
-          "cid_revision": 10,
-          "cid_chapter": 8,
-          "n_hospitalizations": 85,
-          "total_days": 628,
-          "total_value": 37760.08,
-          "deaths": 1
-        },
-        {
-          "cid_revision": 10,
-          "cid_chapter": 9,
-          "n_hospitalizations": 2100,
-          "total_days": 28710,
-          "total_value": 4086958.65,
-          "deaths": 208
         },
         {
           "cid_revision": 10,
@@ -1275,11 +1214,67 @@
         },
         {
           "cid_revision": 10,
+          "cid_chapter": 21,
+          "n_hospitalizations": 5679,
+          "total_days": 28796,
+          "total_value": 1060792.33,
+          "deaths": 232
+        },
+        {
+          "cid_revision": 10,
+          "cid_chapter": 19,
+          "n_hospitalizations": 4322,
+          "total_days": 18272,
+          "total_value": 3716336.19,
+          "deaths": 62
+        },
+        {
+          "cid_revision": 10,
           "cid_chapter": 11,
           "n_hospitalizations": 3091,
           "total_days": 20024,
           "total_value": 2913642.07,
           "deaths": 92
+        },
+        {
+          "cid_revision": 10,
+          "cid_chapter": 1,
+          "n_hospitalizations": 2647,
+          "total_days": 31550,
+          "total_value": 4176159.84,
+          "deaths": 192
+        },
+        {
+          "cid_revision": 10,
+          "cid_chapter": 14,
+          "n_hospitalizations": 2574,
+          "total_days": 20136,
+          "total_value": 2308800.2,
+          "deaths": 75
+        },
+        {
+          "cid_revision": 10,
+          "cid_chapter": 16,
+          "n_hospitalizations": 2275,
+          "total_days": 17066,
+          "total_value": 4980414.47,
+          "deaths": 70
+        },
+        {
+          "cid_revision": 10,
+          "cid_chapter": 9,
+          "n_hospitalizations": 2100,
+          "total_days": 28710,
+          "total_value": 4086958.65,
+          "deaths": 208
+        },
+        {
+          "cid_revision": 10,
+          "cid_chapter": 2,
+          "n_hospitalizations": 1431,
+          "total_days": 8478,
+          "total_value": 1936755.85,
+          "deaths": 151
         },
         {
           "cid_revision": 10,
@@ -1299,35 +1294,11 @@
         },
         {
           "cid_revision": 10,
-          "cid_chapter": 14,
-          "n_hospitalizations": 2574,
-          "total_days": 20136,
-          "total_value": 2308800.2,
-          "deaths": 75
-        },
-        {
-          "cid_revision": 10,
-          "cid_chapter": 15,
-          "n_hospitalizations": 13496,
-          "total_days": 45769,
-          "total_value": 7583552.98,
-          "deaths": 4
-        },
-        {
-          "cid_revision": 10,
-          "cid_chapter": 16,
-          "n_hospitalizations": 2275,
-          "total_days": 17066,
-          "total_value": 4980414.47,
-          "deaths": 70
-        },
-        {
-          "cid_revision": 10,
-          "cid_chapter": 17,
-          "n_hospitalizations": 303,
-          "total_days": 2339,
-          "total_value": 703706.14,
-          "deaths": 16
+          "cid_chapter": 4,
+          "n_hospitalizations": 953,
+          "total_days": 12124,
+          "total_value": 1069741.28,
+          "deaths": 41
         },
         {
           "cid_revision": 10,
@@ -1339,19 +1310,51 @@
         },
         {
           "cid_revision": 10,
-          "cid_chapter": 19,
-          "n_hospitalizations": 4322,
-          "total_days": 18272,
-          "total_value": 3716336.19,
-          "deaths": 62
+          "cid_chapter": 6,
+          "n_hospitalizations": 479,
+          "total_days": 4729,
+          "total_value": 834114.82,
+          "deaths": 28
         },
         {
           "cid_revision": 10,
-          "cid_chapter": 21,
-          "n_hospitalizations": 5679,
-          "total_days": 28796,
-          "total_value": 1060792.33,
-          "deaths": 232
+          "cid_chapter": 3,
+          "n_hospitalizations": 322,
+          "total_days": 3662,
+          "total_value": 275819.45,
+          "deaths": 9
+        },
+        {
+          "cid_revision": 10,
+          "cid_chapter": 17,
+          "n_hospitalizations": 303,
+          "total_days": 2339,
+          "total_value": 703706.14,
+          "deaths": 16
+        },
+        {
+          "cid_revision": 10,
+          "cid_chapter": 5,
+          "n_hospitalizations": 222,
+          "total_days": 3306,
+          "total_value": 32439.92,
+          "deaths": 4
+        },
+        {
+          "cid_revision": 10,
+          "cid_chapter": 8,
+          "n_hospitalizations": 85,
+          "total_days": 628,
+          "total_value": 37760.08,
+          "deaths": 1
+        },
+        {
+          "cid_revision": 10,
+          "cid_chapter": 7,
+          "n_hospitalizations": 49,
+          "total_days": 226,
+          "total_value": 36435.46,
+          "deaths": 0
         }
       ],
       "summary": {
@@ -1378,7 +1381,7 @@
         "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
         "retrieved_at": "2026-03-09T03:05:34Z",
         "retrieval": null,
-        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
         "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
         "derived": true,
         "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -1425,7 +1428,7 @@
         "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
         "retrieved_at": "2026-03-09T03:05:34Z",
         "retrieval": null,
-        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
         "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
         "derived": true,
         "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -1489,7 +1492,7 @@
         "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
         "retrieved_at": "2026-03-09T03:05:34Z",
         "retrieval": null,
-        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
         "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
         "derived": true,
         "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -1586,7 +1589,7 @@
         "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
         "retrieved_at": "2026-03-09T03:05:34Z",
         "retrieval": null,
-        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
         "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
         "derived": true,
         "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -1678,7 +1681,7 @@
         "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
         "retrieved_at": "2026-03-09T03:05:34Z",
         "retrieval": null,
-        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
         "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
         "derived": true,
         "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -1709,34 +1712,31 @@
       "ranking": [
         {
           "rank": 1,
-          "uf": "RR",
-          "n_hospitalizations": 9513,
-          "deaths": 392,
+          "uf": "AC,AM,AP,PA,RO,RR,TO",
+          "region": "N",
+          "region_name": "Norte",
+          "n_hospitalizations": 9576,
+          "deaths": 395,
           "mortality_rate": 4.12
         },
         {
           "rank": 2,
-          "uf": "AM",
-          "n_hospitalizations": 63,
-          "deaths": 3,
-          "mortality_rate": 4.76
-        },
-        {
-          "rank": 3,
-          "uf": "MA",
+          "uf": "AL,BA,CE,MA,PB,PE,PI,RN,SE",
+          "region": "NE",
+          "region_name": "Nordeste",
           "n_hospitalizations": 1,
           "deaths": 0,
           "mortality_rate": 0
         }
       ],
-      "total_locations": 3,
+      "total_locations": 2,
       "provenance": {
         "source": "Ministério da Saúde — DATASUS, SIH/SUS (AIH reduzida, RD)",
         "source_url": "ftp://ftp.datasus.gov.br/dissemin/publicos/SIHSUS/200801_/Dados/",
         "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
         "retrieved_at": "2026-03-09T03:05:34Z",
         "retrieval": null,
-        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
         "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
         "derived": true,
         "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -1787,7 +1787,7 @@
         "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
         "retrieved_at": "2026-03-09T03:05:34Z",
         "retrieval": null,
-        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+        "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
         "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
         "derived": true,
         "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -1844,7 +1844,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -2101,7 +2101,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -2207,7 +2207,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -2312,7 +2312,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -2390,7 +2390,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -2535,7 +2535,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -2621,7 +2621,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -2703,7 +2703,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -2789,7 +2789,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -3019,7 +3019,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -3110,7 +3110,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -3275,7 +3275,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -3364,7 +3364,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -3419,7 +3419,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -3477,7 +3477,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -3554,7 +3554,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -3638,7 +3638,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",
@@ -3724,7 +3724,7 @@
           "data_vintage": "2023: internações de 2023 em competências 2023-01 a 2024-04, UF de arquivo RR, safra healthbr-data 2026-03-09",
           "retrieved_at": "2026-03-09T03:05:34Z",
           "retrieval": null,
-          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.8.4.",
+          "citation": "Ministério da Saúde. Sistema de Informações Hospitalares do SUS (SIH/SUS), AIH reduzida. Brasília: DATASUS. Microdados redistribuídos em Parquet por healthbr-data (Bissoli, 2026; CC-BY-4.0), idênticos aos .dbc originais do DATASUS na data do download (MD5 de cada arquivo registrado), o mais antigo em 2026-03-09; agregados por sih-br-mcp v1.9.0.",
           "license": "Dados abertos do DATASUS (Ministério da Saúde); redistribuição em Parquet pelo healthbr-data sob CC-BY-4.0",
           "derived": true,
           "derivation_note": "Agregação em cubos por ano de internação (causas, séries mensais, ICSAP) a partir de 16 arquivo(s) RD do FTP do DATASUS, lidos do espelho healthbr-data (s3://healthbr-data/sih/rd/; manifesto de 2026-08-18T12:33:31); year/month pela data de internação (DT_INTER), lendo as competências do ano e os 4 meses seguintes (cobertura esperada 99,7–99,9% do ano; dezembro 99,3–99,7%); cubos gerados em 2026-09-07T21:58:27Z por scripts/build-aggregations.R v2.6.0. Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.",

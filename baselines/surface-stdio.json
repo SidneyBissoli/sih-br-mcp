@@ -892,7 +892,7 @@
             "uf",
             "region"
           ],
-          "description": "Eixo da comparação (hoje ambos agrupam por UF)"
+          "description": "Eixo da comparação: UF ou região (soma das UFs da região)"
         },
         "metric": {
           "enum": [
@@ -912,7 +912,15 @@
               },
               "uf": {
                 "type": "string",
-                "description": "UF"
+                "description": "UF; por região, as UFs da região separadas por vírgula"
+              },
+              "region": {
+                "type": "string",
+                "description": "Código da região (N, NE, SE, S, CO); só quando compare_by = region"
+              },
+              "region_name": {
+                "type": "string",
+                "description": "Nome da região; só quando compare_by = region"
               },
               "n_hospitalizations": {
                 "type": "number",
@@ -1224,7 +1232,7 @@
         "provenance",
         "attribution"
       ],
-      "description": "Ranking de UFs por internações ou óbitos; `error` quando nenhum ano pedido tem dado",
+      "description": "Ranking de UFs ou de regiões por internações ou óbitos; `error` quando nenhum ano pedido tem dado",
       "anyOf": [
         {
           "required": [
@@ -1245,7 +1253,7 @@
   },
   {
     "name": "get_available_years",
-    "description": "Retorna os anos disponíveis nos dados do SIH-SUS carregados e o frescor dos cubos em relação ao espelho healthbr-data (`freshness.status`: current, stale, unknown, pending ou disabled; quando stale, lista por ano as partições reeditadas pelo MS, regeneradas, retiradas ou novas na janela). Por ano, o que muda entre as eras do SIH: `race_available` (raça/cor só de 2008), `cid_revision` (9 = CID-9 de 6 dígitos em 1992–1997, 10 = CID-10; 1997 tem as duas), `icsap_list_revision` (cid9-derivada, não oficial, em 1992–1997), `uf_basis` (arquivo em 1992–1997, residencia de 1998), `municipality_available`, `currency` e `records_date_imputed`.",
+    "description": "Retorna os anos que as ferramentas respondem (todos os publicados no canal de cubos, baixados sob demanda) e o frescor dos cubos em relação ao espelho healthbr-data (`freshness.status`: current, stale, unknown, pending ou disabled; quando stale, lista por ano as partições reeditadas pelo MS, regeneradas, retiradas ou novas na janela). Por ano, o que muda entre as eras do SIH: `race_available` (raça/cor só de 2008), `cid_revision` (9 = CID-9 de 6 dígitos em 1992–1997, 10 = CID-10; 1997 tem as duas), `icsap_list_revision` (cid9-derivada, não oficial, em 1992–1997), `uf_basis` (arquivo em 1992–1997, residencia de 1998), `municipality_available`, `currency` e `records_date_imputed`.",
     "inputSchema": {
       "type": "object",
       "properties": {},
@@ -1259,19 +1267,19 @@
           "items": {
             "type": "number"
           },
-          "description": "Anos com cubos Parquet presentes localmente"
+          "description": "Anos que as ferramentas respondem: publicados no canal (baixados sob demanda) mais os já em cache"
         },
         "data_range": {
           "type": "object",
-          "description": "Intervalo dos anos locais",
+          "description": "Intervalo dos anos disponíveis",
           "properties": {
             "first_year": {
               "type": "number",
-              "description": "Primeiro ano local; ausente quando não há cubo"
+              "description": "Primeiro ano disponível; ausente quando não há nenhum"
             },
             "last_year": {
               "type": "number",
-              "description": "Último ano local; ausente quando não há cubo"
+              "description": "Último ano disponível; ausente quando não há nenhum"
             },
             "total_years": {
               "type": "number",
@@ -1587,6 +1595,13 @@
                 "null"
               ],
               "description": "Pasta do cache local; null quando desligado"
+            },
+            "cached_years": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "Anos com cubo já no cache local (os demais publicados são baixados na primeira consulta)"
             },
             "manifest_source": {
               "enum": [
@@ -1972,7 +1987,7 @@
         "provenance",
         "attribution"
       ],
-      "description": "Anos com cubo local, o que cada ano carrega (revisão da CID, raça/cor, município, moeda, universo ICSAP), cobertura da população, canal de cubos e frescor",
+      "description": "Anos que as ferramentas respondem, o que cada ano carrega (revisão da CID, raça/cor, município, moeda, universo ICSAP), cobertura da população, canal de cubos e frescor",
       "anyOf": [
         {
           "required": [
@@ -3240,7 +3255,7 @@
         },
         "limit": {
           "type": "integer",
-          "description": "Limitar número de resultados"
+          "description": "Quantas linhas devolver, das maiores em internações; o `summary` soma o recorte inteiro, não só as linhas devolvidas"
         }
       },
       "additionalProperties": false
@@ -3471,7 +3486,7 @@
             },
             "limit": {
               "type": "integer",
-              "description": "Limitar número de resultados"
+              "description": "Quantas linhas devolver, das maiores em internações; o `summary` soma o recorte inteiro, não só as linhas devolvidas"
             }
           },
           "additionalProperties": false
