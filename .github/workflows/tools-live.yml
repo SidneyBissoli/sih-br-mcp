@@ -1,0 +1,41 @@
+name: Ferramentas ao vivo
+
+# Camada 2 das quatro (CLAUDE.md, "Testes por ferramenta"): todo caso de
+# `tests/support/tool-cases.ts` pelo servidor real, com o cache LIGADO contra o
+# canal público de cubos — o código do master sobre o dado de verdade. Os mesmos
+# casos rodam no `npm test` contra a fixture congelada (camada 3); fixture verde
+# e este vermelho = o dado publicado mudou ou saiu das faixas do caso.
+#
+# Canal fora do ar = `::warning title=Fonte indisponível` e a suíte pulada (não
+# é defeito do produto). Disco frio a cada rodada: 2023 baixa ~60 MB de causas,
+# mais séries, ICSAP e população — medido em 02/12/2026: 24 s no laptop.
+#
+# Toda segunda, depois do cron dos cubos no healthbr-data (domingo).
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tools-live
+  cancel-in-progress: false
+
+jobs:
+  ao-vivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Casos contra o canal de cubos
+        env:
+          INTEGRATION_TESTS: "1"
+        run: npx vitest run tests/live
