@@ -24,7 +24,7 @@ import {
 } from "@sbissoli/mcp-provenance";
 
 import { configuredDataDirectory, getDataDirectory } from "./db/duckdb.js";
-import { CUBES_BASE_URL, cachedCubesManifest } from "./cache.js";
+import { CUBES_BASE_URL, cachedCubesManifest, yearsFromArgs as anosDosArgumentos } from "./cache.js";
 import { cubeConferencia, cubeFreshness, getFreshness } from "./freshness.js";
 import { currentRetrieval } from "./upstream.js";
 import csapGroups from "./data/csap-groups.json" with { type: "json" };
@@ -825,23 +825,17 @@ export function populationProvenance(): CanonicalProvenance {
 // ENVELOPE
 // =============================================================================
 
-/** Anos mencionados nos argumentos (year, years, year_start..year_end). */
+/**
+ * Anos mencionados nos argumentos — a MESMA leitura do cache
+ * (`cache.yearsFromArgs`), com `[]` no lugar de `null`. Até a 1.8.4 havia aqui
+ * uma cópia própria que não conhecia `start_year`/`end_year`
+ * (compare_icsap_trends) e fazia `Number([2022, 2023])` = NaN numa lista de
+ * anos: toda consulta de dois anos ou mais saía com a proveniência da série
+ * INTEIRA — 1992–2025, com a ressalva de "provisório" de anos que a consulta
+ * nem leu (medido em produção em 02/12/2026).
+ */
 export function yearsFromArgs(args: unknown): number[] {
-  if (!args || typeof args !== "object") return [];
-  const a = args as Record<string, unknown>;
-  const out = new Set<number>();
-  const add = (v: unknown) => {
-    const n = Number(v);
-    if (Number.isInteger(n) && n > 1900) out.add(n);
-  };
-  if (Array.isArray(a.years)) a.years.forEach(add);
-  add(a.year);
-  const start = Number(a.year_start);
-  const end = Number(a.year_end);
-  if (Number.isInteger(start) && Number.isInteger(end) && end >= start && end - start < 200) {
-    for (let y = start; y <= end; y++) add(y);
-  }
-  return [...out].sort((x, y) => x - y);
+  return anosDosArgumentos(args) ?? [];
 }
 
 /** Bloco(s) de proveniência de cada ferramenta. */

@@ -19,6 +19,41 @@ seguinte. Não tinham release no GitHub em 08/10/2026 (só tag e npm): 0.15.5, 0
 de dados pelo `rebuild-cubes.yml`, antes de o produtor migrar para o healthbr-data na
 0.11.0 — são publicações de dados, não do servidor.
 
+## [1.9.0] — não publicada
+
+Cinco respostas que pareciam certas e não eram, achadas pela sonda das 12 ferramentas em
+produção em 02/12/2026 (abertura da camada de testes por ferramenta). Nenhuma levantava
+erro: cada uma devolvia um número plausível com o sentido trocado. Decisão 58 do `CONTEXT.md`.
+
+### Corrigido
+
+- `get_available_years`: `years` e `data_range` passam a ser os anos que as ferramentas
+  respondem (os publicados no canal, baixados sob demanda), não os cubos já no cache. O
+  contêiner que tinha baixado só 2010 respondia `years: [2010]`, intervalo 2010–2010. Os
+  anos em cache foram para `cubes_channel.cached_years` (campo novo), e os campos por ano
+  (raça/cor, revisão da CID, moeda…) cobrem a série inteira pelos sidecars.
+- `compare_regions` com `compare_by: "region"` devolvia o ranking das UFs (o agrupamento
+  por região era um TODO). Agora soma as UFs de cada região; a linha ganha `region` e
+  `region_name`, e `uf` traz as UFs da região separadas por vírgula.
+- `rank_csap_groups` com `limit`: `pct_of_total` e `concentration` passam a ser sobre os 19
+  grupos. Com `limit: 5`, os cinco grupos somavam 100%.
+- `get_hospitalizations` com `limit`: devolve as linhas com MAIS internações (antes, as
+  primeiras na ordem alfabética da dimensão) e o `summary` soma o recorte inteiro, como o
+  schema sempre disse (antes, só as linhas devolvidas). Sem `limit`, nada muda.
+- Proveniência: os anos lidos dos argumentos vêm da mesma função do cache. A cópia antiga
+  não conhecia `start_year`/`end_year` e lia uma lista de anos como NaN, e toda consulta de
+  dois anos ou mais saía com o registro de safra da série inteira (1992–2025, com a
+  ressalva de "provisório" de anos que a consulta não leu).
+
+### Testes
+
+- `tests/respostas-convincentes.test.ts` e `tests/anos-publicados.test.ts` (8 casos), cada
+  um comparando a resposta com outro caminho que já era certo; prova por mutação: devolver
+  qualquer um dos seis trechos ao estado da 1.8.4 deixa um caso vermelho.
+- Golden regravado: muda a versão na citação e quatro casos (`get_available_years`, os dois
+  `get_hospitalizations` com `limit`, `compare_regions` por região). Baseline da superfície
+  regravado (descrições e os campos novos).
+
 ## [1.8.4] — 2026-12-02
 
 Versão de manutenção: nenhuma ferramenta, esquema ou resposta muda além do número da

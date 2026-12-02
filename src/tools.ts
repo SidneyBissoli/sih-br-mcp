@@ -101,7 +101,7 @@ const definicoes: Tool[] = [
     name: "get_available_years",
     title: "Anos disponíveis e frescor dos cubos",
     description:
-      "Retorna os anos disponíveis nos dados do SIH-SUS carregados e o frescor dos cubos em relação ao " +
+      "Retorna os anos que as ferramentas respondem (todos os publicados no canal de cubos, baixados sob demanda) e o frescor dos cubos em relação ao " +
       "espelho healthbr-data (`freshness.status`: current, stale, unknown, pending ou disabled; " +
       "quando stale, lista por ano as partições reeditadas pelo MS, regeneradas, retiradas ou novas na janela). " +
       "Por ano, o que muda entre as eras do SIH: `race_available` (raça/cor só de 2008), `cid_revision` (9 = CID-9 de 6 dígitos em 1992–1997, 10 = CID-10; 1997 tem as duas), " +
@@ -179,7 +179,7 @@ const definicoes: Tool[] = [
         },
         limit: {
           type: "integer",
-          description: "Limitar número de resultados",
+          description: "Quantas linhas devolver, das maiores em internações; o `summary` soma o recorte inteiro, não só as linhas devolvidas",
         },
       },
       additionalProperties: false,
@@ -709,7 +709,20 @@ async function describeCubesChannel() {
 }
 
 async function handleGetAvailableYears() {
-  const years = getAvailableYears();
+  // `years` = os anos que as ferramentas RESPONDEM (1.9.0). Até a 1.8.4 eram só
+  // os cubos já presentes no cache local: o contêiner que tinha baixado 2010
+  // respondia `years: [2010]` e `data_range` 2010–2010, e um modelo concluía
+  // que o SIH só tem 2010 (medido em produção em 02/12/2026). O que está em
+  // disco é detalhe do cache e foi para `cubes_channel.cached_years`. Os
+  // sidecars (0,3 MB por ano) trazem o que cada ano carrega; sem eles os
+  // campos por ano sairiam só dos anos em cache.
+  if (CUBES_CACHE_ENABLED) {
+    const { downloaded } = await ensureSidecars(getDataDirectory(), null, (m) => console.error(`[cache] ${m}`));
+    if (downloaded.length) resetSidecars();
+  }
+  const cachedYears = getAvailableYears();
+  const channel = await describeCubesChannel();
+  const years = [...new Set([...cachedYears, ...channel.published_years])].sort((a, b) => a - b);
   const noRace = yearsWithoutRace();
   // Sidecars dos anos carregados (builder >= 2.5.0 traz os campos da era
   // antiga; um sidecar anterior cai nos valores de 1998+).
@@ -723,7 +736,7 @@ async function handleGetAvailableYears() {
       last_year: years[years.length - 1],
       total_years: years.length,
     },
-    note: "Anos com dados Parquet disponíveis",
+    note: "Anos que as ferramentas respondem: os publicados no canal de cubos, baixados sob demanda, mais os já em cache (cubes_channel.cached_years).",
     // Raça/cor por ano (sidecar `columns_missing`, builder >= 2.4.0): RACA_COR
     // só entra no leiaute da AIH em 2008; em 1998–2007 `race` é nulo.
     race_available: Object.fromEntries(years.map((y) => [String(y), !noRace.includes(y)])),
@@ -755,8 +768,8 @@ async function handleGetAvailableYears() {
     // Canal público dos cubos (src/cache.ts): o que existe para baixar e onde
     // o cache local vive. `published_years` vem do manifest.json do canal
     // (timeout curto; cópia em disco quando a rede falha); `years` acima são
-    // os cubos já presentes localmente.
-    cubes_channel: await describeCubesChannel(),
+    // os cubos já presentes localmente (`cached_years`).
+    cubes_channel: { ...channel, cached_years: cachedYears },
     // Frescor dos cubos frente ao espelho healthbr-data (src/freshness.ts):
     // checado em segundo plano na inicialização, sem bloquear.
     freshness: getFreshness(),
@@ -908,19 +921,30 @@ async function handleGetHospitalizations(args: GetHospitalizationsArgs) {
     isCsap: args.is_csap,
   };
 
+  // Com `limit` (1.9.0): as MAIORES linhas, e o resumo do recorte inteiro.
+  // Até a 1.8.4 a ordem seguia a primeira dimensão (UF em ordem alfabética) e o
+  // resumo somava só as linhas devolvidas: `group_by: ["uf"], limit: 5` em 2023
+  // devolvia AC, AL, AM, AP e BA e um "total" de 1,40 milhão de internações
+  // (medido em produção em 02/12/2026) — o schema sempre disse "recorte inteiro".
+  const metrics: ("n" | "days" | "value" | "deaths")[] = ["n", "days", "value", "deaths"];
   const data = await queryCausas({
     filters,
     groupBy: args.group_by,
-    metrics: ["n", "days", "value", "deaths"],
-    orderBy: args.group_by?.includes("year")
-      ? "year"
-      : args.group_by?.[0] || "n_hospitalizations DESC",
+    metrics,
+    orderBy: args.limit
+      ? "n_hospitalizations DESC"
+      : args.group_by?.includes("year")
+        ? "year"
+        : args.group_by?.[0] || "n_hospitalizations DESC",
     limit: args.limit,
   });
+  const totalRows = args.limit && data.length >= args.limit
+    ? await queryCausas({ filters, metrics })
+    : data;
 
   // Calcula totais
   type HospTotals = { n: number; days: number; value: number; deaths: number };
-  const totals = data.reduce<HospTotals>(
+  const totals = totalRows.reduce<HospTotals>(
     (acc, row: Record<string, unknown>) => ({
       n: acc.n + (Number(row.n_hospitalizations) || 0),
       days: acc.days + (Number(row.total_days) || 0),
@@ -1013,19 +1037,22 @@ interface CompareRegionsArgs {
 
 async function handleCompareRegions(args: CompareRegionsArgs) {
   const { year, compare_by = "uf", cid_chapter, is_csap, metric = "n", limit = 10 } = args;
-
-  const groupByField = compare_by === "region" ? "uf" : "uf"; // TODO: agregar por região
+  const porRegiao = compare_by === "region";
 
   // Cubo LEVE quando o recorte cabe nele (0.14.2): esta ferramenta devolve só
   // contagem e óbitos, que as séries têm — 1,2 MB nos 34 anos contra 1.253 MB.
+  // Por região (1.9.0) a consulta traz as 27 UFs sem limite e a soma por
+  // região é feita aqui: até a 1.8.4 `compare_by: "region"` agrupava por UF
+  // (um TODO no código) e devolvia o ranking das UFs como se fosse o pedido.
   const orderBy = metric === "n" ? "n_hospitalizations DESC" : "deaths DESC";
+  const sqlLimit = porRegiao ? undefined : limit;
   const data = seriesFitsCall("compare_regions", args)
     ? await querySeriesYearly({
         years: year ?? [],
         cidChapters: cid_chapter ? [cid_chapter] : undefined,
-        groupBy: [groupByField],
+        groupBy: ["uf"],
         orderBy,
-        limit,
+        limit: sqlLimit,
       })
     : await queryCausas({
         filters: {
@@ -1033,29 +1060,51 @@ async function handleCompareRegions(args: CompareRegionsArgs) {
           cidChapters: cid_chapter ? [cid_chapter] : undefined,
           isCsap: is_csap,
         },
-        groupBy: [groupByField],
+        groupBy: ["uf"],
         metrics: ["n", "deaths"],
         orderBy,
-        limit,
+        limit: sqlLimit,
       });
 
-  // Adiciona ranking
-  const ranking = data.map((row: Record<string, unknown>, index: number) => ({
+  type Linha = { uf: string; region?: string; region_name?: string; n: number; deaths: number };
+  let linhas: Linha[] = data.map((row: Record<string, unknown>) => ({
+    uf: String(row.uf),
+    n: Number(row.n_hospitalizations) || 0,
+    deaths: Number(row.deaths) || 0,
+  }));
+  if (porRegiao) {
+    const principal = (l: Linha) => (metric === "n" ? l.n : l.deaths);
+    const desempate = (l: Linha) => (metric === "n" ? l.deaths : l.n);
+    linhas = brazilRegions.regions
+      .map((r) => {
+        const membros = linhas.filter((l) => r.ufs.includes(l.uf));
+        return {
+          uf: r.ufs.join(","),
+          region: r.code,
+          region_name: r.name_pt,
+          n: membros.reduce((acc, l) => acc + l.n, 0),
+          deaths: membros.reduce((acc, l) => acc + l.deaths, 0),
+        };
+      })
+      .filter((l) => l.n > 0 || l.deaths > 0)
+      .sort((x, y) => principal(y) - principal(x) || desempate(y) - desempate(x) || x.uf.localeCompare(y.uf))
+      .slice(0, limit);
+  }
+
+  const ranking = linhas.map((l, index) => ({
     rank: index + 1,
-    uf: row.uf,
-    n_hospitalizations: row.n_hospitalizations,
-    deaths: row.deaths,
-    mortality_rate:
-      Number(row.n_hospitalizations) > 0
-        ? Math.round((Number(row.deaths) / Number(row.n_hospitalizations)) * 10000) / 100
-        : 0,
+    uf: l.uf,
+    ...(l.region ? { region: l.region, region_name: l.region_name } : {}),
+    n_hospitalizations: l.n,
+    deaths: l.deaths,
+    mortality_rate: l.n > 0 ? Math.round((l.deaths / l.n) * 10000) / 100 : 0,
   }));
 
   return {
     compare_by,
     metric,
     ranking,
-    total_locations: data.length,
+    total_locations: ranking.length,
     ...notesField(args.year, {}),
   };
 }
@@ -1192,9 +1241,14 @@ async function handleRankCsapGroups(args: RankCsapGroupsArgs) {
   const data = await rankCsapGroups({
     filters,
     metric: args.metric || "n",
-    limit: args.limit || 19,
+    limit: 19,
     universe: args.universe,
   });
+  // Os 19 grupos sempre (1.9.0): percentual e concentração são sobre o total
+  // de ICSAP, e o `limit` só corta o que se mostra. Até a 1.8.4 a soma era só
+  // das linhas devolvidas — com `limit: 5` os cinco grupos somavam 100% e
+  // `top_5_percentage` dizia 100 (medido em produção em 02/12/2026).
+  const limit = args.limit || 19;
 
   // Adiciona nomes dos grupos e calcula percentuais
   const totalMetric = data.reduce(
@@ -1222,16 +1276,17 @@ async function handleRankCsapGroups(args: RankCsapGroupsArgs) {
   // Concentração nos top 3 e top 5
   const top3Pct = ranking.slice(0, 3).reduce((acc, r) => acc + r.pct_of_total, 0);
   const top5Pct = ranking.slice(0, 5).reduce((acc, r) => acc + r.pct_of_total, 0);
+  const mostrados = ranking.slice(0, limit);
 
   return {
     metric: args.metric || "n",
-    ranking,
+    ranking: mostrados,
     ...notesField(args.year, { icsap: true, value: true }, [universeNote(args.universe)]),
     concentration: {
       top_3_percentage: Math.round(top3Pct * 100) / 100,
       top_5_percentage: Math.round(top5Pct * 100) / 100,
     },
-    total_groups: ranking.length,
+    total_groups: mostrados.length,
   };
 }
 
