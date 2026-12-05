@@ -2,13 +2,12 @@
 // Smoke do transporte stdio: sobe o servidor compilado em dist/, lista as
 // ferramentas e chama três delas de ponta a ponta (metadados, anos, ranking).
 //
-// Não pina contagem nem nome de ferramenta: a superfície (nome + descrição +
-// inputSchema, ordenada por nome) é DERIVADA do tools/list e, quando se passa
-// `--baseline <arquivo>`, comparada byte a byte com a gravada antes. É assim que
-// um bump de dependência prova que não mexeu no que o cliente vê.
+// Não pina contagem nem nome de ferramenta: as tools servidas pelo tools/list
+// são comparadas, na forma canônica, com as da trava (`--lock surface.lock.json`,
+// `declarada.conteudo.tools`). É assim que um bump de dependência prova que não
+// mexeu no que o cliente vê, e que o transporte stdio serve o que está travado.
 //
-//   node scripts/smoke-stdio.mjs --fixtures tests/fixtures/sih --write    baselines/surface-stdio.json
-//   node scripts/smoke-stdio.mjs --fixtures tests/fixtures/sih --baseline baselines/surface-stdio.json
+//   node scripts/smoke-stdio.mjs --fixtures tests/fixtures/sih --lock surface.lock.json
 //
 // `--fixtures <dir>` aponta o servidor (via SIH_DATA_DIR) para os cubos
 // versionados em tests/fixtures/sih — data/*.parquet é gitignored e o CI parte
@@ -29,8 +28,7 @@ const opt = (flag) => {
   const i = args.indexOf(flag);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const writeTo = opt("--write");
-const baseline = opt("--baseline");
+const lock = opt("--lock");
 const fixtures = opt("--fixtures");
 
 const fail = (msg) => {
@@ -44,7 +42,7 @@ const transport = new StdioClientTransport({
   args: [resolve("dist/index.js")],
   // SIH_FRESHNESS_CHECK=off: o servidor NÃO sonda o manifesto do espelho
   // healthbr-data (src/freshness.ts) — a resposta ficaria refém da rede e o
-  // baseline deixaria de ser byte a byte. A comparação em si é coberta offline
+  // smoke deixaria de ser reprodutível. A comparação em si é coberta offline
   // por scripts/freshness-check.mjs --selftest.
   env: {
     ...getDefaultEnvironment(),
@@ -65,7 +63,7 @@ try {
 }
 try {
   console.log(`tools/list: ${tools.length} ferramentas`);
-  checkSurface(surfaceOf(tools), { baseline, writeTo });
+  checkSurface(surfaceOf(tools), { lock });
   checkAnnotations(tools);
   const year = await threeCalls(client);
   await client.close();

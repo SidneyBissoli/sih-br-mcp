@@ -23,8 +23,7 @@
     "dev": "tsc --watch",
     "start": "node dist/index.js",
     "prepare": "npm run build",
-    "smoke:stdio": "node scripts/smoke-stdio.mjs --fixtures tests/fixtures/sih --baseline baselines/surface-stdio.json",
-    "smoke:stdio:baseline": "node scripts/smoke-stdio.mjs --fixtures tests/fixtures/sih --write baselines/surface-stdio.json",
+    "smoke:stdio": "node scripts/smoke-stdio.mjs --fixtures tests/fixtures/sih --lock surface.lock.json",
     "golden:tools": "node scripts/golden-tools.mjs --fixtures tests/fixtures/sih --baseline baselines/golden-tools.json",
     "golden:tools:baseline": "node scripts/golden-tools.mjs --fixtures tests/fixtures/sih --write baselines/golden-tools.json",
     "equiv:summary": "node scripts/summary-equivalence.mjs --fixtures tests/fixtures/sih",
@@ -38,7 +37,7 @@
     "tables:check": "node scripts/tables-check.mjs",
     "tables:check:offline": "node scripts/tables-check.mjs --manifest tests/fixtures/sih/cubes-manifest-excerpt.json",
     "start:http": "node dist/http.js",
-    "smoke:http": "node scripts/smoke-http.mjs --fixtures tests/fixtures/sih --baseline baselines/surface-stdio.json",
+    "smoke:http": "node scripts/smoke-http.mjs --fixtures tests/fixtures/sih --lock surface.lock.json",
     "manifest:lhm": "node scripts/gen-lhm-manifest.mjs",
     "eval:answers": "npx tsx evals/run-answers.ts",
     "eval:select": "npx tsx evals/run.ts"

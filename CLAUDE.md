@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Orientação para o Claude Code neste repositório. O **diário de decisões** é o
-`CONTEXT.md` (decisões numeradas 1–61, com o porquê e a medição de cada uma);
+`CONTEXT.md` (decisões numeradas 1–63, com o porquê e a medição de cada uma);
 `docs/` guarda o ADR, os planos e as análises. Este arquivo resume o que é
 preciso saber para mexer no código sem repetir erro já pago — e aponta para lá
 em vez de duplicar. Ao fechar uma decisão nova, ela vai para o `CONTEXT.md`
@@ -44,7 +44,7 @@ Ramo padrão: **`master`**.
 ```bash
 npm run build                 # tsc → dist/ (não há script typecheck na raiz: `npx tsc --noEmit`)
 npm test                      # vitest (tests/)
-npm run smoke:stdio           # superfície pelo stdio contra baselines/surface-stdio.json (fixture)
+npm run smoke:stdio           # superfície pelo stdio contra surface.lock.json (fixture)
 npm run smoke:http            # a mesma régua pelo transporte HTTP
 npm run golden:tools          # valores das 12 ferramentas byte a byte contra baselines/golden-tools.json
 npm run equiv:summary | equiv:series | equiv:causas   # pré-agregado = cubo cheio (decisões 31 e 34)
@@ -60,8 +60,9 @@ cd worker && npm run typecheck
 cd worker && npx wrangler deploy   # deploy à mão (normalmente é o CI, na tag)
 ```
 
-Os `*:baseline` (`smoke:stdio:baseline`, `golden:tools:baseline`) REGRAVAM a
-referência — só com diferença deliberada e explicada.
+O `golden:tools:baseline` REGRAVA a referência de valores — só com diferença
+deliberada e explicada. A superfície se registra só na trava
+(`surface.lock.json`, `npm run surface:lock`), conferida contra o ar no deploy.
 
 ## Arquitetura
 
@@ -182,7 +183,7 @@ um cliente, sem ler a trava.
 ## CI
 
 - `ci.yml` (push em `master`, PR): build, worker (typecheck + testes), `npm test`,
-  smoke stdio e http, golden, as três equivalências, isolamento do cubo,
+  smoke stdio e http (superfície servida = trava), golden, as três equivalências, isolamento do cubo,
   selftests de frescor e cache, `tables:check` (offline e contra o canal).
 - `deploy-container.yml` (**tag `v*`** + dispatch): `wrangler deploy` do Worker
   e do container, confere que a versão hospedada bate com o `package.json` e

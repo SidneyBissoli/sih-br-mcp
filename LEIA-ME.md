@@ -181,7 +181,7 @@ A receita completa está em `healthbr-data/scripts/pipeline/sih-cubos/README.md`
 ```bash
 npm ci && npm run build
 npm test                    # vitest: decisão de rota (puro) + envelope e outputSchema das 12 (caso cheio e caso magro)
-npm run smoke:stdio         # superfície das ferramentas × baselines/surface-stdio.json
+npm run smoke:stdio         # superfície das ferramentas × surface.lock.json
 npm run smoke:http          # mesma superfície e chamadas pelo transporte HTTP (dist/http.js)
 npm run golden:tools        # 12 ferramentas byte a byte × baselines/golden-tools.json (fixture 2023/RR)
 npm run freshness:selftest  # frescor offline sobre um trecho versionado do manifesto

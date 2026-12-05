@@ -4,7 +4,7 @@ name: CI
 #
 # Ele afirma DUAS coisas: (1) o repositório ainda instala e ainda compila, nas
 # duas linhas de LTS vivas; (2) o servidor compilado SOBE pelo stdio, expõe a
-# mesma superfície de ferramentas gravada em `baselines/surface-stdio.json` e
+# mesma superfície de ferramentas travada em `surface.lock.json` e
 # responde a três chamadas de ponta a ponta — metadados, anos disponíveis e um
 # ranking que passa pelo DuckDB e pelos parquet de `tests/fixtures/sih` (cópia
 # real dos cubos de 2023 e de população; `data/*.parquet` é gitignored); e
@@ -124,14 +124,14 @@ jobs:
       # não os move, e por isso eles não competem com os baselines.
       - run: npm test
 
-      # Sobe o dist/ pelo stdio, compara a superfície com o baseline gravado e
-      # chama três ferramentas. Mudou a superfície de propósito? Regravar com
-      # `npm run smoke:stdio:baseline` no MESMO commit que muda as ferramentas.
+      # Sobe o dist/ pelo stdio, compara as tools servidas com a trava
+      # (`surface.lock.json`) e chama três ferramentas. Mudou a superfície de
+      # propósito? Subir a versão e `npm run surface:lock` no MESMO commit.
       - run: npm run smoke:stdio
 
       # Mesma superfície e mesmas três chamadas, pelo transporte Streamable
-      # HTTP (dist/http.js, o que roda no container do PLAN-004), contra o
-      # MESMO baseline: prova que trocar o transporte não muda o que o cliente
+      # HTTP (dist/http.js, o que roda no container do PLAN-004), contra a
+      # MESMA trava: prova que trocar o transporte não muda o que o cliente
       # vê. Sobe numa porta local; sem rede (cache e sonda de frescor off).
       - run: npm run smoke:http
 

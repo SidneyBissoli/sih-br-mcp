@@ -10,8 +10,7 @@
  *
  * Os JSON Schemas das ferramentas continuam os mesmos (fromJsonSchema): a
  * superfície que o cliente vê — nome, descrição, inputSchema e, desde 0.16.0,
- * outputSchema — é a gravada em baselines/surface-stdio.json; título e
- * anotações são o que entra a mais.
+ * outputSchema, mais título e anotações — é a travada em surface.lock.json.
  */
 import {
   McpServer,
