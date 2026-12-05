@@ -14,7 +14,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@sbissoli/mcp-telemetry": "^0.1.0",
+    "@sbissoli/mcp-telemetry": "^0.2.0",
     "@cloudflare/containers": "^0.3.7"
   },
   "devDependencies": {
