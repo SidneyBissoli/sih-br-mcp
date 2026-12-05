@@ -144,8 +144,7 @@ A receita completa está em `healthbr-data/scripts/pipeline/sih-cubos/README.md`
   cabeçalhos, 2 retries em 429/5xx/rede com backoff, corpo em stream sob o prazo do
   arquivo; a política foi medida contra o canal (55 MB em 1,2 s) e está documentada
   no cabeçalho do módulo. O bloco de proveniência de cada resposta segue o contrato
-  v1.3: traz `retrieval` (quantas idas, tentativas e anomalias a
-  chamada custou ao canal — `null` quando a resposta veio do disco), `revision`
+  2.0: traz `revision`
   (`provisional` quando algum ano consultado ainda tem competências abertas,
   `current` nos demais), `derived` + `derivation_note` nos blocos dos cubos e
   `notices` quando há aviso (cubo atrás do espelho, frescor não verificado).

@@ -93,8 +93,8 @@ População (`pop_uf`, `pop_uf_agregado`, `pop_municipios`) vem do mesmo canal
 (decisão 28), via `src/utils/population.ts`.
 
 **Rede: um ponto só.** `src/upstream.ts` é o fetch comum do portfólio
-(`@sbissoli/mcp-upstream`): política medida, e o coletor do `retrieval` da
-proveniência (decisão 44). A medição do coletor chega à telemetria da borda por
+(`@sbissoli/mcp-upstream`): política medida, e o coletor da medição de
+obtenção (decisão 44; fora da resposta desde o contrato 2.0, 2.1.0, decisão 62). A medição do coletor chega à telemetria da borda por
 um canal LATERAL (`src/obtencao.ts` + `worker/src/obtencao.ts`: cabeçalho
 interno `x-sih-obtencao-id`, rota interna `GET /_obtencao/<id>` lida uma vez
 depois da resposta), nunca pela resposta ao usuário (decisão 61).

@@ -93,15 +93,16 @@ const mapa = (valor: Schema, description: string): Schema => ({
  * para um contrato com chave nova (`retrieval`) sem tocar a transcrição
  * reprovava TODA resposta no gate de contrato (e em qualquer cliente que
  * valida). Importar a forma faz a chave nova chegar junto com a lib que a
- * emite. Só as descrições são deste servidor — em particular a de
- * `retrieval`, que aqui tem semântica própria (ver src/upstream.ts).
+ * emite. Só as descrições são deste servidor. `retrieval` fica com a forma e a
+ * descrição do pacote (declarada, não exigida): desde o contrato 2.0 este
+ * servidor não a emite — a medição de obtenção vai à telemetria.
  */
 const CONCISE = CONCISE_BLOCK_JSON_SCHEMA as { properties: Record<string, Schema> } & Schema;
 const descrever = (schema: Schema, description: string): Schema => ({ ...schema, description });
 export const PROVENANCE_BLOCK_SCHEMA: Schema = {
   ...CONCISE,
   description:
-    "Bloco de proveniência do portfólio: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; " +
+    "Bloco de proveniência do portfólio: fonte, URL, competência, extração, citação e licença; " +
     "e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
   properties: {
     ...CONCISE.properties,
@@ -109,10 +110,6 @@ export const PROVENANCE_BLOCK_SCHEMA: Schema = {
     source_url: descrever(CONCISE.properties.source_url!, "URL canônica que reproduz a consulta ou localiza a fonte"),
     data_vintage: descrever(CONCISE.properties.data_vintage!, "Competência ou safra do dado segundo a fonte; null quando a fonte não expõe"),
     retrieved_at: descrever(CONCISE.properties.retrieved_at!, "Instante REAL da extração na origem (ISO-8601) — para os cubos SIH, o download MAIS ANTIGO, do FTP do DATASUS, entre os .dbc que alimentaram a resposta (cópia idêntica ao original naquela data, MD5 registrado no sidecar), nunca o instante da chamada"),
-    retrieval: descrever(
-      CONCISE.properties.retrieval!,
-      "Diagnóstico de origem desta chamada: idas ao canal sih/cubos/ do healthbr-data (manifesto e arquivos que faltavam no disco), tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null = a resposta veio do DISCO (cache aquecido) ou o bloco não é do canal (listas de referência)",
-    ),
     citation: descrever(CONCISE.properties.citation!, "Citação pronta para uso"),
     license: descrever(CONCISE.properties.license!, "Regime legal do dado (id SPDX quando há)"),
     // As quatro chaves da v1.3: OPCIONAIS (ausentes quando não há o que dizer;
