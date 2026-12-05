@@ -59,7 +59,7 @@ describe("revisionOf (função pura)", () => {
   });
 });
 
-describe("sihProvenance: contrato 1.3 no fio (revision, notices, derived)", () => {
+describe("sihProvenance: chaves da 1.3 no fio sob o contrato 2.0 (revision, notices, derived)", () => {
   const envOriginal = { ...process.env };
   let temporaria: string | null = null;
   afterAll(() => {
@@ -78,11 +78,11 @@ describe("sihProvenance: contrato 1.3 no fio (revision, notices, derived)", () =
     return { bloco: () => mod.sihProvenance(anos), ctx: mod.provenance, frescor, aviso: mod.AVISO_CUBO_ATRAS };
   }
 
-  it("fixture 2023 (janela completa): contrato 1.3; o concise leva revision current e derived, sem notices", async () => {
+  it("fixture 2023 (janela completa): contrato 2.0; o concise leva revision current e derived, sem notices", async () => {
     const { bloco: gerar, ctx } = await blocoCom(FIXTURE, [2023]);
     const bloco = gerar();
-    expect(ctx.contractVersion).toBe("1.3");
-    expect(bloco.contract_version).toBe("1.3");
+    expect(ctx.contractVersion).toBe("2.0");
+    expect(bloco.contract_version).toBe("2.0");
     expect(bloco.field_sources).toBeNull();
     const fio = ctx.render(bloco) as Record<string, unknown>;
     expect(fio.revision).toEqual(bloco.revision);

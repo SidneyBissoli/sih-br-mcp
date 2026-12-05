@@ -1,8 +1,8 @@
 {
   "$comentario": "Impressão digital da superfície (@sbissoli/mcp-surface). Não editar à mão: `npm run surface:lock` regrava, e só aceita superfície nova sob versão nova.",
   "declarada": {
-    "versao": "2.0.0",
-    "sha256": "36e5869c51164fd1f4b1cb26ddeab71e1986c4cdcf32bea44bdbe8e551049ca2",
+    "versao": "2.1.0",
+    "sha256": "fd2adc2bf62bd3266d3f61ce770ee01780e026391b7306d5e22b16cc2c4b4020",
     "conteudo": {
       "initialize": {
         "capabilities": {
@@ -126,7 +126,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -222,7 +222,7 @@
                     "type": "array"
                   },
                   "retrieval": {
-                    "description": "Diagnóstico de origem desta chamada: idas ao canal sih/cubos/ do healthbr-data (manifesto e arquivos que faltavam no disco), tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null = a resposta veio do DISCO (cache aquecido) ou o bloco não é do canal (listas de referência)",
+                    "description": "Diagnóstico de origem da chamada: como o dado foi obtido. Medição real do servidor; só na linha 1.x do contrato; a 2.0 não o emite; null quando o servidor não mede",
                     "oneOf": [
                       {
                         "additionalProperties": false,
@@ -546,7 +546,7 @@
                 "description": "Um bloco por procedência que contribuiu com esta resposta (SIH, lista CSAP, csapAIH, população…); licenças nunca se fundem",
                 "items": {
                   "additionalProperties": false,
-                  "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
+                  "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
                   "properties": {
                     "citation": {
                       "description": "Citação pronta para uso",
@@ -642,7 +642,7 @@
                       "type": "array"
                     },
                     "retrieval": {
-                      "description": "Diagnóstico de origem desta chamada: idas ao canal sih/cubos/ do healthbr-data (manifesto e arquivos que faltavam no disco), tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null = a resposta veio do DISCO (cache aquecido) ou o bloco não é do canal (listas de referência)",
+                      "description": "Diagnóstico de origem da chamada: como o dado foi obtido. Medição real do servidor; só na linha 1.x do contrato; a 2.0 não o emite; null quando o servidor não mede",
                       "oneOf": [
                         {
                           "additionalProperties": false,
@@ -1003,7 +1003,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -1099,7 +1099,7 @@
                     "type": "array"
                   },
                   "retrieval": {
-                    "description": "Diagnóstico de origem desta chamada: idas ao canal sih/cubos/ do healthbr-data (manifesto e arquivos que faltavam no disco), tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null = a resposta veio do DISCO (cache aquecido) ou o bloco não é do canal (listas de referência)",
+                    "description": "Diagnóstico de origem da chamada: como o dado foi obtido. Medição real do servidor; só na linha 1.x do contrato; a 2.0 não o emite; null quando o servidor não mede",
                     "oneOf": [
                       {
                         "additionalProperties": false,
@@ -1802,7 +1802,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -1898,7 +1898,7 @@
                     "type": "array"
                   },
                   "retrieval": {
-                    "description": "Diagnóstico de origem desta chamada: idas ao canal sih/cubos/ do healthbr-data (manifesto e arquivos que faltavam no disco), tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null = a resposta veio do DISCO (cache aquecido) ou o bloco não é do canal (listas de referência)",
+                    "description": "Diagnóstico de origem da chamada: como o dado foi obtido. Medição real do servidor; só na linha 1.x do contrato; a 2.0 não o emite; null quando o servidor não mede",
                     "oneOf": [
                       {
                         "additionalProperties": false,
@@ -2495,7 +2495,7 @@
                 "description": "Um bloco por procedência que contribuiu com esta resposta (SIH, lista CSAP, csapAIH, população…); licenças nunca se fundem",
                 "items": {
                   "additionalProperties": false,
-                  "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
+                  "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
                   "properties": {
                     "citation": {
                       "description": "Citação pronta para uso",
@@ -2591,7 +2591,7 @@
                       "type": "array"
                     },
                     "retrieval": {
-                      "description": "Diagnóstico de origem desta chamada: idas ao canal sih/cubos/ do healthbr-data (manifesto e arquivos que faltavam no disco), tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null = a resposta veio do DISCO (cache aquecido) ou o bloco não é do canal (listas de referência)",
+                      "description": "Diagnóstico de origem da chamada: como o dado foi obtido. Medição real do servidor; só na linha 1.x do contrato; a 2.0 não o emite; null quando o servidor não mede",
                       "oneOf": [
                         {
                           "additionalProperties": false,
@@ -2934,7 +2934,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -3030,7 +3030,7 @@
                     "type": "array"
                   },
                   "retrieval": {
-                    "description": "Diagnóstico de origem desta chamada: idas ao canal sih/cubos/ do healthbr-data (manifesto e arquivos que faltavam no disco), tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null = a resposta veio do DISCO (cache aquecido) ou o bloco não é do canal (listas de referência)",
+                    "description": "Diagnóstico de origem da chamada: como o dado foi obtido. Medição real do servidor; só na linha 1.x do contrato; a 2.0 não o emite; null quando o servidor não mede",
                     "oneOf": [
                       {
                         "additionalProperties": false,
@@ -3572,7 +3572,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -3668,7 +3668,7 @@
                     "type": "array"
                   },
                   "retrieval": {
-                    "description": "Diagnóstico de origem desta chamada: idas ao canal sih/cubos/ do healthbr-data (manifesto e arquivos que faltavam no disco), tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null = a resposta veio do DISCO (cache aquecido) ou o bloco não é do canal (listas de referência)",
+                    "description": "Diagnóstico de origem da chamada: como o dado foi obtido. Medição real do servidor; só na linha 1.x do contrato; a 2.0 não o emite; null quando o servidor não mede",
                     "oneOf": [
                       {
                         "additionalProperties": false,
@@ -4183,7 +4183,7 @@
                 "description": "Um bloco por procedência que contribuiu com esta resposta (SIH, lista CSAP, csapAIH, população…); licenças nunca se fundem",
                 "items": {
                   "additionalProperties": false,
-                  "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
+                  "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
                   "properties": {
                     "citation": {
                       "description": "Citação pronta para uso",
@@ -4279,7 +4279,7 @@
                       "type": "array"
                     },
                     "retrieval": {
-                      "description": "Diagnóstico de origem desta chamada: idas ao canal sih/cubos/ do healthbr-data (manifesto e arquivos que faltavam no disco), tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null = a resposta veio do DISCO (cache aquecido) ou o bloco não é do canal (listas de referência)",
+                      "description": "Diagnóstico de origem da chamada: como o dado foi obtido. Medição real do servidor; só na linha 1.x do contrato; a 2.0 não o emite; null quando o servidor não mede",
                       "oneOf": [
                         {
                           "additionalProperties": false,
@@ -4711,7 +4711,7 @@
                 "description": "Um bloco por procedência que contribuiu com esta resposta (SIH, lista CSAP, csapAIH, população…); licenças nunca se fundem",
                 "items": {
                   "additionalProperties": false,
-                  "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
+                  "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
                   "properties": {
                     "citation": {
                       "description": "Citação pronta para uso",
@@ -4807,7 +4807,7 @@
                       "type": "array"
                     },
                     "retrieval": {
-                      "description": "Diagnóstico de origem desta chamada: idas ao canal sih/cubos/ do healthbr-data (manifesto e arquivos que faltavam no disco), tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null = a resposta veio do DISCO (cache aquecido) ou o bloco não é do canal (listas de referência)",
+                      "description": "Diagnóstico de origem da chamada: como o dado foi obtido. Medição real do servidor; só na linha 1.x do contrato; a 2.0 não o emite; null quando o servidor não mede",
                       "oneOf": [
                         {
                           "additionalProperties": false,
@@ -5053,7 +5053,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -5149,7 +5149,7 @@
                     "type": "array"
                   },
                   "retrieval": {
-                    "description": "Diagnóstico de origem desta chamada: idas ao canal sih/cubos/ do healthbr-data (manifesto e arquivos que faltavam no disco), tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null = a resposta veio do DISCO (cache aquecido) ou o bloco não é do canal (listas de referência)",
+                    "description": "Diagnóstico de origem da chamada: como o dado foi obtido. Medição real do servidor; só na linha 1.x do contrato; a 2.0 não o emite; null quando o servidor não mede",
                     "oneOf": [
                       {
                         "additionalProperties": false,
@@ -5432,7 +5432,7 @@
               },
               "provenance": {
                 "additionalProperties": false,
-                "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
+                "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
                 "properties": {
                   "citation": {
                     "description": "Citação pronta para uso",
@@ -5528,7 +5528,7 @@
                     "type": "array"
                   },
                   "retrieval": {
-                    "description": "Diagnóstico de origem desta chamada: idas ao canal sih/cubos/ do healthbr-data (manifesto e arquivos que faltavam no disco), tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null = a resposta veio do DISCO (cache aquecido) ou o bloco não é do canal (listas de referência)",
+                    "description": "Diagnóstico de origem da chamada: como o dado foi obtido. Medição real do servidor; só na linha 1.x do contrato; a 2.0 não o emite; null quando o servidor não mede",
                     "oneOf": [
                       {
                         "additionalProperties": false,
@@ -5815,7 +5815,7 @@
                 "description": "Um bloco por procedência que contribuiu com esta resposta (SIH, lista CSAP, csapAIH, população…); licenças nunca se fundem",
                 "items": {
                   "additionalProperties": false,
-                  "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, diagnóstico de origem, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
+                  "description": "Bloco de proveniência do portfólio: fonte, URL, competência, extração, citação e licença; e, só quando há o que dizer, avisos, o que o servidor calculou e se o número ainda pode mudar",
                   "properties": {
                     "citation": {
                       "description": "Citação pronta para uso",
@@ -5911,7 +5911,7 @@
                       "type": "array"
                     },
                     "retrieval": {
-                      "description": "Diagnóstico de origem desta chamada: idas ao canal sih/cubos/ do healthbr-data (manifesto e arquivos que faltavam no disco), tentativas somadas e anomalias contornadas; unstable=true quando houve anomalia. null = a resposta veio do DISCO (cache aquecido) ou o bloco não é do canal (listas de referência)",
+                      "description": "Diagnóstico de origem da chamada: como o dado foi obtido. Medição real do servidor; só na linha 1.x do contrato; a 2.0 não o emite; null quando o servidor não mede",
                       "oneOf": [
                         {
                           "additionalProperties": false,

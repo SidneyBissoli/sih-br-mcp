@@ -19,6 +19,31 @@ seguinte. Não tinham release no GitHub em 08/10/2026 (só tag e npm): 0.15.5, 0
 de dados pelo `rebuild-cubes.yml`, antes de o produtor migrar para o healthbr-data na
 0.11.0 — são publicações de dados, não do servidor.
 
+## [2.1.0] — 2026-12-04
+
+Liga o contrato de proveniência 2.0 (tempo 2; decisão do dono de 04/12/2026): a resposta
+ao usuário leva só proveniência. A medição de obtenção (`retrieval`: idas ao canal
+sih/cubos/, tentativas e anomalias) sai da resposta e fica só na telemetria da borda
+(`blob11`/`double4`/`double5`), aonde já chegava pelo canal lateral da 2.0.1.
+
+### Alterado
+
+- `src/provenance.ts`: `contractVersion` `"1.3"` → `"2.0"`. Com a
+  `@sbissoli/mcp-provenance` 0.5.0, o bloco deixa de emitir `retrieval` no `concise`, no
+  `detailed` e no rodapé; `contract_version` passa a `"2.0"`. As demais chaves (`revision`,
+  `notices`, `derived`/`derivation_note`) seguem iguais. MINOR, não major: a chave removida
+  já era declarada opcional no `outputSchema` desde a 2.0.0 (tempo 1).
+- `src/output-schemas.ts`: a descrição do bloco de proveniência não cita mais "diagnóstico de
+  origem", e `retrieval` fica com a forma e a descrição do pacote (declarada, não exigida),
+  sem a descrição própria que a apresentava como parte da resposta. README/LEIA-ME
+  dizem contrato 2.0.
+- Testes: `tests/retrieval-tempo1.test.ts` virou `tests/retrieval-fora-da-resposta.test.ts`
+  e prova o contrário do tempo 1 — sem `retrieval` em `structuredContent`, texto e `_meta`,
+  mesmo numa chamada que foi à rede com anomalia, e a mesma medição no registro que a borda
+  lê. `tests/revisao.test.ts` confere o contrato `"2.0"`. Golden regravado: só sai
+  `retrieval` e muda a versão na citação; `baselines/surface-stdio.json`, `surface.lock.json`,
+  `server.json` e `lhm.plugin.json` regravados pelos scripts.
+
 ## [2.0.1] — 2026-12-04
 
 A medição de obtenção chega à telemetria da borda por um canal LATERAL, sem passar pela

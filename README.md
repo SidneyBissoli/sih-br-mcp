@@ -145,9 +145,8 @@ dataset card.
   shared fetch, `@sbissoli/mcp-upstream`): User-Agent, 15 s per attempt until the headers,
   2 retries on 429/5xx/network with backoff, body streamed under the file's deadline; the
   policy was measured against the channel (55 MB in 1.2 s) and is documented in the module
-  header. Each answer's provenance block follows contract v1.3: it carries `retrieval` (how
-  many trips, attempts and anomalies the call cost the channel — `null` when the answer came
-  from disk), `revision` (`provisional` when a queried year still has open billing months,
+  header. Each answer's provenance block follows contract 2.0: it carries `revision`
+  (`provisional` when a queried year still has open billing months,
   `current` otherwise), `derived` + `derivation_note` on the cube blocks and `notices` when
   there is a caveat (cube behind the mirror, freshness not checked).
 - **Freshness:** `src/freshness.ts` compares the sidecar with `sih/rd/manifest-summary.json`

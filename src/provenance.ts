@@ -35,7 +35,14 @@ import cidChapters from "./data/cid-chapters.json" with { type: "json" };
 // nas 0.11 e 0.12 e o handshake anunciava versão errada (achado em 08/09/2026).
 export const SERVER_VERSION: string = createRequire(import.meta.url)("../package.json").version;
 
-// Contrato 1.3 (tempo 2 dela, 15/10/2026; decisão 56): o concise passa a levar
+// Contrato 2.0 (tempo 2 dela, 04/12/2026, decisão do dono): a resposta leva só
+// PROVENIÊNCIA. `retrieval` (a medição de obtenção) sai do concise, do detailed
+// e do rodapé — o render da lib a ignora na 2.0. A medição continua nascendo no
+// coletor (src/upstream.ts) e chega à telemetria da borda pelo canal lateral
+// (src/obtencao.ts, decisão 61); os `retrieval: currentRetrieval()` abaixo
+// ficam na entrada do build, sem efeito no fio.
+//
+// Herdado da 1.3 (tempo 2 dela, 15/10/2026; decisão 56): o concise passa a levar
 // `revision` em todo bloco que a tem (`provisional` com janela de competências
 // aberta, `current` nos demais), `notices` quando há aviso (cubo atrás do
 // espelho, frescor não verificado) e `derived` + `derivation_note` nos blocos
@@ -47,7 +54,7 @@ export const provenance = createProvenanceContext({
   metaNamespace: "br.sbissoli.sih",
   locale: "pt-BR",
   defaultMode: "concise",
-  contractVersion: "1.3",
+  contractVersion: "2.0",
 });
 
 // =============================================================================
@@ -618,12 +625,11 @@ export function sihProvenance(years?: number[]): CanonicalProvenance {
       `Hash MD5 e data de download de cada .dbc de origem em sih_provenance_<ano>.json.`,
     notices: freshnessNotices(used),
     served_from_cache: null,
-    // Diagnóstico de origem (contrato v1.1): as idas ao canal sih/cubos/ feitas
-    // NESTA chamada — manifesto e arquivos que faltavam no disco. `null` = a
-    // resposta veio do disco (cache aquecido, memo do manifesto válido): é
-    // assim que o bloco diz QUAL camada respondeu. `retrieved_at` continua
-    // vindo do sidecar (o download mais antigo dos .dbc usados, extração no
-    // upstream), nunca o instante desta chamada — o golden depende disso.
+    // Medição de obtenção (as idas ao canal sih/cubos/ NESTA chamada): na 2.0 a
+    // lib não a põe no fio; ela vai à telemetria pelo canal lateral
+    // (src/obtencao.ts). `retrieved_at` continua vindo do sidecar (o download
+    // mais antigo dos .dbc usados, extração no upstream), nunca o instante
+    // desta chamada — o golden depende disso.
     retrieval: currentRetrieval(),
     revision: revisionOf(used),
   });
@@ -814,8 +820,7 @@ export function populationProvenance(): CanonicalProvenance {
     derivation_note:
       "Denominadores usados no cálculo de taxas; somente soma de estratos (município → UF), sem interpolação nem projeção própria (regras em CONTEXT.md).",
     served_from_cache: fromChannel ? true : null,
-    // Mesmo canal (sih/cubos/) e mesmo coletor da chamada: quando a população
-    // foi baixada nesta chamada, a ida está aqui; do disco, `null`.
+    // Mesmo canal (sih/cubos/) e mesmo coletor da chamada; fora do fio na 2.0.
     retrieval: fromChannel ? currentRetrieval() : null,
     revision: REVISAO_VIGENTE,
   });
