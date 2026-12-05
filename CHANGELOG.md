@@ -19,7 +19,7 @@ seguinte. Não tinham release no GitHub em 08/10/2026 (só tag e npm): 0.15.5, 0
 de dados pelo `rebuild-cubes.yml`, antes de o produtor migrar para o healthbr-data na
 0.11.0 — são publicações de dados, não do servidor.
 
-## [2.0.0] — não publicada
+## [2.0.0] — 2026-12-04
 
 Tempo 1 do contrato de proveniência 2.0 (decisão do dono, 04/12/2026): a resposta ao
 usuário leva só proveniência, e a dificuldade de obtenção (idas, tentativas, anomalias — o
