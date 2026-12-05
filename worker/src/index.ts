@@ -22,6 +22,7 @@ import { ICON_PNG_BASE64 } from "./icon.js";
 import { landingResponse } from "./landing.js";
 import { COMPARATIVO_ROUTE, comparativoResponse } from "./comparativo.js";
 import { logger } from "./logger.js";
+import { buscarObtencao, casarObtencao, OBTENCAO_HEADER, temToolCall, type MedicaoRecebida } from "./obtencao.js";
 import {
   corsHeaders,
   forwardedHeaders,
@@ -198,9 +199,19 @@ export default {
     // leva ~30 s. Cabeçalhos por lista positiva (src/mcp-proxy.ts); o Host que
     // o container vê é o dele. `stub.fetch` acorda o container se preciso e
     // renova o relógio do sleepAfter.
+    //
+    // Canal lateral da obtenção (src/obtencao.ts): pedido com `tools/call`
+    // leva um id sorteado AQUI no cabeçalho interno; o do cliente nunca passa
+    // (`forwardedHeaders` é lista positiva, e o `delete` abaixo garante mesmo
+    // que ela mude). O caminho do alvo é FIXO (mcpRoute): a rota interna
+    // /_obtencao/ do contêiner não é alcançável de fora.
+    const obtencaoId = temToolCall(corpo) ? crypto.randomUUID() : "";
+    const cabecalhosAlvo = forwardedHeaders(request.headers);
+    cabecalhosAlvo.delete(OBTENCAO_HEADER);
+    if (obtencaoId) cabecalhosAlvo.set(OBTENCAO_HEADER, obtencaoId);
     const alvo = new Request(`http://container${SERVER_CONFIG.mcpRoute}${url.search}`, {
       method: request.method,
-      headers: forwardedHeaders(request.headers),
+      headers: cabecalhosAlvo,
       body: request.method === "POST" ? request.body : null,
     });
 
@@ -222,16 +233,21 @@ export default {
     // critério de RESERVA para a mensagem cujo desfecho não deu para ler.
     const tag = tagRequest(request, env.SELF_MARKER, sessao.id);
     const falhou = upstream.status >= 400;
-    const grava = (desfechos: Map<string, Desfecho>): void => {
-      for (const { nome, cliente, id } of mensagens) {
+    const grava = (desfechos: Map<string, Desfecho>, medicoes: readonly MedicaoRecebida[] = []): void => {
+      // A medição de obtenção de cada tool, lida do contêiner pelo canal
+      // lateral (src/obtencao.ts); sem ela (protocolo, busca falhou) → null.
+      const obtencoes = casarObtencao(mensagens, medicoes);
+      mensagens.forEach(({ nome, cliente, id }, i) => {
         const { erro, classe } = resolveDesfecho(id, desfechos, falhou);
         record("tool_call", nome);
         if (erro) record("tool_error", nome);
-        // Sem `obtencao`: a medição de obtenção nasce no container e não
-        // chega à borda por fora da resposta → "", 0, 0 (src/analytics.ts).
-        recordMessage(env.ANALYTICS, nome, erro, tag, cliente, classe);
-      }
+        recordMessage(env.ANALYTICS, nome, erro, tag, cliente, classe, obtencoes[i] ?? null);
+      });
     };
+    // Só depois de a resposta ter sido lida inteira (o contêiner já fechou as
+    // tools) e só quando houve `tools/call`. Nunca lança.
+    const medicoesDoPedido = (): Promise<MedicaoRecebida[]> =>
+      obtencaoId ? buscarObtencao((req) => stub.fetch(req), obtencaoId) : Promise.resolve([]);
 
     // Repassa o corpo como stream (new Response(body) não consome) e acrescenta
     // o CORS resolvido na borda.
@@ -250,8 +266,9 @@ export default {
       corpoDoCliente = paraCliente;
       ctx.waitUntil(
         desfechosDoCorpo(paraLeitura)
-          .then(grava)
-          .catch(() => grava(new Map())),
+          .catch(() => new Map<string, Desfecho>())
+          .then(async (desfechos) => grava(desfechos, await medicoesDoPedido()))
+          .catch(() => undefined),
       );
     } else {
       grava(new Map());

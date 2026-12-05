@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Orientação para o Claude Code neste repositório. O **diário de decisões** é o
-`CONTEXT.md` (decisões numeradas 1–60, com o porquê e a medição de cada uma);
+`CONTEXT.md` (decisões numeradas 1–61, com o porquê e a medição de cada uma);
 `docs/` guarda o ADR, os planos e as análises. Este arquivo resume o que é
 preciso saber para mexer no código sem repetir erro já pago — e aponta para lá
 em vez de duplicar. Ao fechar uma decisão nova, ela vai para o `CONTEXT.md`
@@ -94,7 +94,10 @@ População (`pop_uf`, `pop_uf_agregado`, `pop_municipios`) vem do mesmo canal
 
 **Rede: um ponto só.** `src/upstream.ts` é o fetch comum do portfólio
 (`@sbissoli/mcp-upstream`): política medida, e o coletor do `retrieval` da
-proveniência (decisão 44).
+proveniência (decisão 44). A medição do coletor chega à telemetria da borda por
+um canal LATERAL (`src/obtencao.ts` + `worker/src/obtencao.ts`: cabeçalho
+interno `x-sih-obtencao-id`, rota interna `GET /_obtencao/<id>` lida uma vez
+depois da resposta), nunca pela resposta ao usuário (decisão 61).
 
 **Proveniência em toda resposta** (`src/provenance.ts`,
 `@sbissoli/mcp-provenance`, decisão 12): a fonte é o Ministério da

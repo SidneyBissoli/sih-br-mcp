@@ -22,14 +22,12 @@
  * blob11/double4/double5 são as POSIÇÕES FIXAS do diagnóstico de obtenção
  * (`colunasDeObtencao` do @sbissoli/mcp-telemetry 0.2.0), iguais na frota: é
  * para onde o `retrieval` vai quando o contrato de proveniência 2.0 o tira da
- * resposta. NESTE servidor a borda grava sempre "", 0, 0 ("não mediu"): a
- * medição nasce no CONTAINER (src/upstream.ts, a ida ao canal sih/cubos/ do
- * healthbr-data), e o único canal entre ele e este Worker é a resposta HTTP —
- * em SSE (`responseMode: "sse"` em src/http.ts), com os cabeçalhos saindo
- * antes de a tool rodar. Ler o `retrieval` do corpo seria levar o dado pela
- * resposta, que é justamente o que a 2.0 encerra. O parâmetro `obtencao` de
- * `recordMessage` fica pronto para quando houver um canal fora da resposta.
- * Linhas de protocolo (não-tool) gravam as mesmas colunas, com "", 0, 0.
+ * resposta. NESTE servidor a medição nasce no CONTAINER (src/upstream.ts, a
+ * ida ao canal sih/cubos/ do healthbr-data) e chega à borda por um canal
+ * LATERAL, nunca pela resposta ao cliente (desde a 2.0.1): id interno no
+ * pedido ao contêiner, leitura única de `GET /_obtencao/<id>` depois de a
+ * resposta sair (src/obtencao.ts e ../../src/obtencao.ts). Linhas de
+ * protocolo (não-tool), e tool cuja medição não pôde ser lida, gravam "", 0, 0.
  *
  * Privacidade: nome da tool, desfecho e contexto de rede agregável — nunca
  * argumentos, resultados, IP ou conteúdo de consulta.
@@ -168,8 +166,8 @@ function writeToolCall(
  * `cliente` só vem preenchido na linha do initialize; `classe` sai do envelope
  * da resposta (src/envelope.ts) e é "" quando a chamada deu certo ou quando o
  * desfecho não pôde ser lido. `obtencao` é a medição de obtenção da chamada
- * (blob11/double4/double5); null = "não mediu" — o que a borda deste servidor
- * passa sempre (ver o cabeçalho deste arquivo).
+ * (blob11/double4/double5), lida do contêiner pelo canal lateral
+ * (src/obtencao.ts); null = "não mediu".
  */
 export function recordMessage(
   analytics: AnalyticsEngineDataset | undefined,

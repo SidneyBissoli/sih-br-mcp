@@ -432,10 +432,11 @@ describe("a linha que iria para o Analytics Engine", () => {
     expect(pontos[0]!.doubles).toEqual([0, 0, 0, 2, 4]);
   });
 
-  it("a borda deste servidor grava \"\", 0, 0 — mesmo com o retrieval na resposta (tempo 1)", async () => {
-    // A medição nasce no container; a borda NÃO a tira do corpo da resposta
-    // (seria levar o dado pela resposta, o que a 2.0 encerra). Uma resposta
-    // que foi à origem, com retrieval {2, 3, http_5xx:1}, ainda grava "não mediu".
+  it("a borda NÃO tira a medição do corpo da resposta, mesmo com o retrieval nela (tempo 1)", async () => {
+    // A medição nasce no container e chega pelo canal LATERAL (src/obtencao.ts,
+    // worker/tests/obtencao.test.ts); ler o corpo seria levar o dado pela
+    // resposta, o que a 2.0 encerra. Sem o canal, uma resposta que foi à
+    // origem, com retrieval {2, 3, http_5xx:1}, grava "não mediu".
     const resposta =
       'event: message\ndata: {"result":{"content":[{"type":"text","text":"{}"}],"structuredContent":{"provenance":{"retrieval":{"requests":2,"attempts":3,"anomalies":[{"kind":"http_5xx","count":1}],"unstable":true}}}},"jsonrpc":"2.0","id":9}\n\n';
     const linha = await umaLinha(chamada("get_hospitalizations", {}, 9), resposta);

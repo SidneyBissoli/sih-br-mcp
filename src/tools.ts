@@ -55,6 +55,7 @@ import { getFreshness } from "./freshness.js";
 import { outputSchemaFor } from "./output-schemas.js";
 import { CLASSE_DO_ERRO_META, classeDaExcecao, withUpstreamCall } from "./upstream.js";
 import { FalhaDaFonte, type ClasseDoErro } from "./erros.js";
+import { medirChamada } from "./obtencao.js";
 import { CUBES_BASE_URL, CUBES_CACHE_ENABLED, cachedCubesManifest, causasSummaryState, cubesCacheDir, ensureCausasEstratosYears, ensureCausasSummary, ensureEstratosYears, ensureIcsapSummary, ensurePopulation, ensureSidecars, ensureYears, icsapSummaryState, loadCubesManifest, populationPresent, publishedYears, yearsFromArgs } from "./cache.js";
 import type { CubeKind } from "./cache.js";
 
@@ -2000,7 +2001,11 @@ export async function callTool(name: string, args: ToolArgs): Promise<CallToolRe
   // `sihProvenance`/`populationProvenance` a leem ao montar o bloco. O
   // coletor fecha com a resposta — inclusive a parcial, quando um `ensure*`
   // engoliu a falha: é assim que a resposta que veio "com dificuldade" diz.
-  return withUpstreamCall(() => executarTool(name, args));
+  //
+  // Ao fechar, ainda DENTRO do coletor, a medição vai ao registro do canal
+  // lateral (src/obtencao.ts) — nunca à resposta: a borda a busca por fora,
+  // para a telemetria (blob11/double4/double5).
+  return withUpstreamCall(() => medirChamada(name, () => executarTool(name, args)));
 }
 
 async function executarTool(name: string, args: ToolArgs): Promise<CallToolResult> {
