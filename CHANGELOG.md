@@ -19,7 +19,37 @@ seguinte. Não tinham release no GitHub em 08/10/2026 (só tag e npm): 0.15.5, 0
 de dados pelo `rebuild-cubes.yml`, antes de o produtor migrar para o healthbr-data na
 0.11.0 — são publicações de dados, não do servidor.
 
-## [Não publicado]
+## [2.0.0] — não publicada
+
+Tempo 1 do contrato de proveniência 2.0 (decisão do dono, 04/12/2026): a resposta ao
+usuário leva só proveniência, e a dificuldade de obtenção (idas, tentativas, anomalias — o
+bloco `retrieval`) passa a ser assunto de quem mantém o servidor, na telemetria. Nesta
+versão **o fio não muda**: o servidor segue emitindo o contrato 1.3, com `retrieval` em toda
+resposta (golden idêntico, salvo a versão na citação).
+
+### Mudou (quebra no schema, não no fio)
+
+- Sobe para as bibliotecas do contrato 2.0: `@sbissoli/mcp-provenance` ^0.5.0 e
+  `@sbissoli/mcp-upstream` ^0.5.3. O `outputSchema` das 12 ferramentas passa a declarar
+  `provenance.retrieval` **sem exigir** (e a descrição da variante objeto deixa de dizer
+  "unstable=true pede ao agente…"). É **major** porque um cliente que valida deixa de ter
+  `retrieval` garantido — a trava de superfície (`quebrasDeContrato` do
+  `@sbissoli/mcp-surface`) classifica isso como quebra, com razão. É o que prepara o tempo 2:
+  conector com o schema novo guardado aceita a resposta sem a chave quando o servidor ligar
+  `contractVersion: "2.0"`.
+
+### Acrescentado
+
+- Telemetria da borda (`worker/src/analytics.ts`): a linha do Analytics Engine ganha as
+  posições fixas do diagnóstico de obtenção da frota (`colunasDeObtencao` do
+  `@sbissoli/mcp-telemetry` ^0.2.0): `blob11` = anomalias superadas, `double4` = idas à
+  origem, `double5` = tentativas; `double2`/`double3` = 0 (cache não medido aqui).
+  **Limitação deste servidor:** a medição nasce no contêiner (a ida ao canal `sih/cubos/`
+  do healthbr-data, `src/upstream.ts`), e o único canal entre ele e o Worker é a resposta
+  HTTP em SSE, cujos cabeçalhos saem antes de a tool rodar. Ler o `retrieval` do corpo seria
+  levar o dado pela resposta, justamente o que a 2.0 encerra — então a borda grava `""`, 0, 0
+  ("não mediu") em toda linha, de tool e de protocolo. `recordMessage` aceita a medição
+  (`obtencao`) para quando houver um canal fora da resposta.
 
 ### Interno
 

@@ -130,7 +130,7 @@ describe("blobs 9 e 10 (proxy)", () => {
     const { points, dataset } = fakeDataset();
     recordMessage(dataset, "initialize", false, tagRequest(req(), undefined, "s-2"), "claude code");
     recordMessage(dataset, "get_icsap", true, tagRequest(req(), undefined, "s-2"));
-    expect(points[0]!.blobs).toHaveLength(10);
+    expect(points[0]!.blobs).toHaveLength(11); // blob11 = anomalias de obtenção (desde a 2.0.0)
     expect(points.map((p) => [p.blobs?.[0], p.blobs?.[1], p.blobs?.[8], p.blobs?.[9]])).toEqual([
       ["initialize", "ok", "s-2", "claude code"],
       ["get_icsap", "error", "s-2", ""],

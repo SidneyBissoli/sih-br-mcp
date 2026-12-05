@@ -1,6 +1,6 @@
 {
   "name": "sih-br-mcp",
-  "version": "1.9.1",
+  "version": "2.0.0",
   "mcpName": "io.github.SidneyBissoli/sih-br-mcp",
   "description": "Servidor MCP do DATASUS SIH/SUS: internações hospitalares do Brasil (AIH, 1992–2025) — causas CID-10 e CID-9, séries mensais, ICSAP e taxas por UF e município, sem baixar .dbc nem usar TabNet. Brazilian hospital admissions (SIH/SUS) MCP server.",
   "repository": {
@@ -69,8 +69,8 @@
     "@duckdb/node-api": "^2.0.0-r.1",
     "@modelcontextprotocol/node": "^2.0.0",
     "@modelcontextprotocol/server": "^2.0.0",
-    "@sbissoli/mcp-provenance": "^0.4.0",
-    "@sbissoli/mcp-upstream": "^0.5.1"
+    "@sbissoli/mcp-provenance": "^0.5.0",
+    "@sbissoli/mcp-upstream": "^0.5.3"
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "^2.0.0",

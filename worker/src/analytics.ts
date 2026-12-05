@@ -14,7 +14,22 @@
  *   handler) | blob8 vazio (nomes dos parâmetros, não medidos neste worker;
  *   posição mantida igual à frota) |
  *   blob9 = sessão (id emitido no initialize) | blob10 = cliente
- *   (clientInfo.name, só na linha do initialize) | double1 = flag de erro.
+ *   (clientInfo.name, só na linha do initialize) | blob11 = anomalias de
+ *   obtenção superadas ("http_5xx:2,timeout:1"; "" sem anomalia ou sem
+ *   medição) | double1 = flag de erro | double2 e double3 = 0 (cache; só o
+ *   senado mede) | double4 = idas à origem | double5 = tentativas somadas.
+ *
+ * blob11/double4/double5 são as POSIÇÕES FIXAS do diagnóstico de obtenção
+ * (`colunasDeObtencao` do @sbissoli/mcp-telemetry 0.2.0), iguais na frota: é
+ * para onde o `retrieval` vai quando o contrato de proveniência 2.0 o tira da
+ * resposta. NESTE servidor a borda grava sempre "", 0, 0 ("não mediu"): a
+ * medição nasce no CONTAINER (src/upstream.ts, a ida ao canal sih/cubos/ do
+ * healthbr-data), e o único canal entre ele e este Worker é a resposta HTTP —
+ * em SSE (`responseMode: "sse"` em src/http.ts), com os cabeçalhos saindo
+ * antes de a tool rodar. Ler o `retrieval` do corpo seria levar o dado pela
+ * resposta, que é justamente o que a 2.0 encerra. O parâmetro `obtencao` de
+ * `recordMessage` fica pronto para quando houver um canal fora da resposta.
+ * Linhas de protocolo (não-tool) gravam as mesmas colunas, com "", 0, 0.
  *
  * Privacidade: nome da tool, desfecho e contexto de rede agregável — nunca
  * argumentos, resultados, IP ou conteúdo de consulta.
@@ -29,6 +44,8 @@
  * `writeDataPoint` é síncrono e fire-and-forget no runtime — telemetria nunca
  * entra no caminho crítico; qualquer falha é engolida.
  */
+
+import { colunasDeObtencao, type ObtencaoMedida } from "@sbissoli/mcp-telemetry";
 
 import type { RecordUsage } from "./usage-core.js";
 
@@ -117,8 +134,10 @@ function writeToolCall(
   tag: RequestTag,
   cliente = "",
   classe = "",
+  obtencao: ObtencaoMedida | null = null,
 ): void {
   try {
+    const o = colunasDeObtencao(obtencao);
     analytics.writeDataPoint({
       // Índice de baixa cardinalidade → GROUP BY barato no SQL do AE.
       indexes: [name],
@@ -133,8 +152,10 @@ function writeToolCall(
         "", // nomes dos parâmetros — não medidos neste worker; posição mantida
         tag.sessao,
         cliente,
+        o.anomalias, // blob11 — anomalias de obtenção (posição fixa da frota)
       ],
-      doubles: [isError ? 1 : 0],
+      // double2/double3: cache, não medido aqui (0); double4/double5: idas e tentativas.
+      doubles: [isError ? 1 : 0, 0, 0, o.idas, o.tentativas],
     });
   } catch {
     // Falha de telemetria nunca quebra nem atrasa a resposta de uma tool.
@@ -146,7 +167,9 @@ function writeToolCall(
  * que o proxy usa: ele vê toda mensagem na borda e não tem hook de tool.
  * `cliente` só vem preenchido na linha do initialize; `classe` sai do envelope
  * da resposta (src/envelope.ts) e é "" quando a chamada deu certo ou quando o
- * desfecho não pôde ser lido.
+ * desfecho não pôde ser lido. `obtencao` é a medição de obtenção da chamada
+ * (blob11/double4/double5); null = "não mediu" — o que a borda deste servidor
+ * passa sempre (ver o cabeçalho deste arquivo).
  */
 export function recordMessage(
   analytics: AnalyticsEngineDataset | undefined,
@@ -155,9 +178,10 @@ export function recordMessage(
   tag: RequestTag,
   cliente = "",
   classe = "",
+  obtencao: ObtencaoMedida | null = null,
 ): void {
   if (!analytics) return;
-  writeToolCall(analytics, name, isError, tag, cliente, classe);
+  writeToolCall(analytics, name, isError, tag, cliente, classe, obtencao);
 }
 
 /**

@@ -413,4 +413,40 @@ describe("a linha que iria para o Analytics Engine", () => {
     expect(linha.blobs?.[0]).toBe("notifications/initialized");
     expect(linha.blobs?.[1]).toBe("ok");
   });
+
+  // Diagnóstico de obtenção (contrato de proveniência 2.0): posições FIXAS
+  // blob11/double4/double5 (`colunasDeObtencao` do @sbissoli/mcp-telemetry).
+  it("medição de obtenção entregue → blob11/double4/double5 com ela; double2/3 = 0", () => {
+    const { pontos, ds } = coletor();
+    recordMessage(ds, "get_hospitalizations", false, TAG, "", "", {
+      requests: 2,
+      attempts: 4,
+      anomalies: [
+        { kind: "http_5xx", count: 1 },
+        { kind: "timeout", count: 1 },
+      ],
+    });
+    expect(pontos).toHaveLength(1);
+    expect(pontos[0]!.blobs).toHaveLength(11);
+    expect(pontos[0]!.blobs?.[10]).toBe("timeout:1,http_5xx:1"); // ordem do vocabulário
+    expect(pontos[0]!.doubles).toEqual([0, 0, 0, 2, 4]);
+  });
+
+  it("a borda deste servidor grava \"\", 0, 0 — mesmo com o retrieval na resposta (tempo 1)", async () => {
+    // A medição nasce no container; a borda NÃO a tira do corpo da resposta
+    // (seria levar o dado pela resposta, o que a 2.0 encerra). Uma resposta
+    // que foi à origem, com retrieval {2, 3, http_5xx:1}, ainda grava "não mediu".
+    const resposta =
+      'event: message\ndata: {"result":{"content":[{"type":"text","text":"{}"}],"structuredContent":{"provenance":{"retrieval":{"requests":2,"attempts":3,"anomalies":[{"kind":"http_5xx","count":1}],"unstable":true}}}},"jsonrpc":"2.0","id":9}\n\n';
+    const linha = await umaLinha(chamada("get_hospitalizations", {}, 9), resposta);
+    expect(linha.blobs?.[1]).toBe("ok");
+    expect(linha.blobs?.[10]).toBe("");
+    expect(linha.doubles).toEqual([0, 0, 0, 0, 0]);
+  });
+
+  it("linha de protocolo (não-tool) também grava \"\", 0, 0 nas posições novas", async () => {
+    const linha = await umaLinha({ jsonrpc: "2.0", method: "notifications/initialized" }, SSE.sucesso);
+    expect(linha.blobs?.[10]).toBe("");
+    expect(linha.doubles?.slice(3)).toEqual([0, 0]);
+  });
 });

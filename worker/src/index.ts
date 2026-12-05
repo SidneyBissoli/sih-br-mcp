@@ -227,6 +227,8 @@ export default {
         const { erro, classe } = resolveDesfecho(id, desfechos, falhou);
         record("tool_call", nome);
         if (erro) record("tool_error", nome);
+        // Sem `obtencao`: a medição de obtenção nasce no container e não
+        // chega à borda por fora da resposta → "", 0, 0 (src/analytics.ts).
         recordMessage(env.ANALYTICS, nome, erro, tag, cliente, classe);
       }
     };
