@@ -181,7 +181,7 @@ dataset card.
 ```bash
 npm ci && npm run build
 npm test                    # vitest: routing decision (pure) + envelope and outputSchema of the 12 (full and lean case)
-npm run smoke:stdio         # tool surface × baselines/surface-stdio.json
+npm run smoke:stdio         # tool surface × surface.lock.json
 npm run smoke:http          # same surface and calls over the HTTP transport (dist/http.js)
 npm run golden:tools        # 12 tools byte by byte × baselines/golden-tools.json (2023/RR fixture)
 npm run freshness:selftest  # offline freshness over a versioned excerpt of the manifest

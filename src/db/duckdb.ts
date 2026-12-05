@@ -332,7 +332,7 @@ export interface SeriesFilters {
 // nem o DuckDB: é aqui que moram as duas classes de defeito que já morderam
 // este repositório — cubo errado escolhido para a pergunta e artefato novo
 // lido por glob. Nada disto entra no contrato MCP: a superfície publicada
-// continua sendo a de src/tools.ts, gravada em baselines/surface-stdio.json.
+// continua sendo a de src/tools.ts, travada em surface.lock.json.
 // ---------------------------------------------------------------------------
 
 /**

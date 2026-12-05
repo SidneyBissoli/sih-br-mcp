@@ -1,57 +1,48 @@
 // Verificações comuns aos smokes de transporte (stdio e HTTP): a superfície
-// derivada do tools/list, a comparação/gravação do baseline e as três chamadas
-// de ponta a ponta. Um único lugar, para que os dois transportes sejam
-// medidos pela MESMA régua — é o que prova que trocar o transporte não muda o
-// que o cliente vê (PLAN-004).
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { dirname } from "node:path";
+// medida no tools/list contra a trava, e as três chamadas de ponta a ponta. Um
+// único lugar, para que os dois transportes sejam medidos pela MESMA régua — é
+// o que prova que trocar o transporte não muda o que o cliente vê (PLAN-004).
+//
+// A régua da superfície é a TRAVA (`surface.lock.json`, seção `declarada`,
+// `conteudo.tools`): o registro único da superfície, regravado só por
+// `npm run surface:lock` e conferido contra o ar no deploy. O smoke não guarda
+// cópia própria; mede o que o transporte serve e compara com ela.
+import { readFileSync } from "node:fs";
+import { compararUnidades, resumoDoQueMudou, serializarCanonico } from "@sbissoli/mcp-surface";
 
-/** Superfície canônica: nome + descrição + inputSchema + outputSchema (0.16.0), ordenada por nome. */
+/** As tools do tools/list na ordem da trava (nome, por unidade UTF-16). */
 export function surfaceOf(tools) {
   if (!Array.isArray(tools) || tools.length === 0) throw new Error("tools/list vazio");
   for (const t of tools) {
     if (!t.inputSchema || t.inputSchema.type !== "object")
       throw new Error(`ferramenta ${t.name} sem inputSchema de objeto`);
   }
-  const surface = [...tools]
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .map(({ name, description, inputSchema, outputSchema }) => ({ name, description, inputSchema, outputSchema }));
-  return JSON.stringify(surface, null, 2) + "\n";
+  return [...tools].sort((a, b) => compararUnidades(a.name, b.name));
 }
 
-/** Compara com `baseline` e/ou grava em `writeTo`. Lança com mensagem legível. */
-export function checkSurface(surfaceJson, { baseline, writeTo } = {}) {
-  if (baseline) {
-    // Forma canônica LF: num checkout Windows com autocrlf (i/lf w/crlf) o
-    // baseline chega com CRLF e a comparação byte a byte reprovava sem a
-    // superfície ter mudado (mesma classe do tables-check, 2026-09-08).
-    const expected = readFileSync(baseline, "utf8").replace(/\r\n/g, "\n");
-    if (expected !== surfaceJson) {
-      const surface = JSON.parse(surfaceJson);
-      const before = new Set(JSON.parse(expected).map((t) => t.name));
-      const after = new Set(surface.map((t) => t.name));
-      const gone = [...before].filter((n) => !after.has(n));
-      const novo = [...after].filter((n) => !before.has(n));
-      throw new Error(
-        `superfície difere do baseline ${baseline}` +
-          (gone.length ? ` | sumiram: ${gone.join(", ")}` : "") +
-          (novo.length ? ` | novas: ${novo.join(", ")}` : "") +
-          (!gone.length && !novo.length ? " | mesmos nomes, descrição ou schema mudou" : ""),
-      );
-    }
-    console.log(`superfície == ${baseline}`);
+/**
+ * Compara as tools servidas com `declarada.conteudo.tools` da trava, na forma
+ * canônica do `@sbissoli/mcp-surface` (a mesma do sha da trava). Lança com o
+ * caminho do que mudou.
+ */
+export function checkSurface(tools, { lock }) {
+  if (!lock) throw new Error("falta --lock <surface.lock.json>");
+  const travadas = JSON.parse(readFileSync(lock, "utf8"))?.declarada?.conteudo?.tools;
+  if (!Array.isArray(travadas)) throw new Error(`${lock} sem declarada.conteudo.tools`);
+  if (serializarCanonico(travadas) !== serializarCanonico(tools)) {
+    throw new Error(
+      `superfície servida difere da trava ${lock} (${travadas.length} travadas, ${tools.length} servidas): ` +
+        resumoDoQueMudou({ tools: travadas }, { tools }).trim() +
+        " — mudança deliberada: subir a versão e `npm run surface:lock`",
+    );
   }
-  if (writeTo) {
-    mkdirSync(dirname(writeTo), { recursive: true });
-    writeFileSync(writeTo, surfaceJson);
-    console.log(`superfície gravada em ${writeTo}`);
-  }
+  console.log(`superfície == ${lock} (${tools.length} ferramentas)`);
 }
 
 /**
  * Anotações exigidas pelo review de conectores do claude.ai (08/09/2026):
- * toda ferramenta com `title` e `readOnlyHint: true`. Não entram no baseline
- * de superfície (que é só o que o 0.12.1 já expunha), mas são gate.
+ * toda ferramenta com `title` e `readOnlyHint: true`. Também estão na trava;
+ * aqui são gate próprio, com mensagem que nomeia a tool.
  */
 export function checkAnnotations(tools) {
   const sem = tools.filter((t) => !t.title || t.annotations?.readOnlyHint !== true).map((t) => t.name);

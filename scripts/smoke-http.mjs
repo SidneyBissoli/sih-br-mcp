@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Smoke do transporte Streamable HTTP (PLAN-004): sobe dist/http.js numa porta
 // local, espera o /healthz, e pelo cliente do SDK v2 lista as ferramentas e
-// faz as MESMAS três chamadas do smoke stdio, contra o MESMO baseline de
-// superfície. É a prova de que o transporte troca sem tocar nas ferramentas.
+// faz as MESMAS três chamadas do smoke stdio, contra a MESMA trava de
+// superfície (surface.lock.json). É a prova de que o transporte troca sem tocar nas ferramentas.
 //
-//   node scripts/smoke-http.mjs --fixtures tests/fixtures/sih --baseline baselines/surface-stdio.json
+//   node scripts/smoke-http.mjs --fixtures tests/fixtures/sih --lock surface.lock.json
 //
 // Sem rede: SIH_CUBES_CACHE=off e SIH_FRESHNESS_CHECK=off, como no stdio.
 import { spawn } from "node:child_process";
@@ -18,7 +18,7 @@ const opt = (flag) => {
   const i = args.indexOf(flag);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const baseline = opt("--baseline");
+const lock = opt("--lock");
 const fixtures = opt("--fixtures");
 const port = Number(opt("--port") ?? 20000 + Math.floor(Math.random() * 20000));
 
@@ -61,7 +61,7 @@ try {
   await client.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp`)));
   const { tools } = await client.listTools();
   console.log(`tools/list: ${tools.length} ferramentas`);
-  checkSurface(surfaceOf(tools), { baseline });
+  checkSurface(surfaceOf(tools), { lock });
   checkAnnotations(tools);
   const year = await threeCalls(client);
   await client.close();
