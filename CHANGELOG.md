@@ -19,6 +19,30 @@ seguinte. Não tinham release no GitHub em 08/10/2026 (só tag e npm): 0.15.5, 0
 de dados pelo `rebuild-cubes.yml`, antes de o produtor migrar para o healthbr-data na
 0.11.0 — são publicações de dados, não do servidor.
 
+## [2.0.1] — 2026-12-04
+
+A medição de obtenção chega à telemetria da borda por um canal LATERAL, sem passar pela
+resposta ao usuário (regra do dono para o contrato de proveniência 2.0: nem
+`structuredContent`, nem `content`, nem `_meta`, nem cabeçalho ou evento SSE da resposta ao
+cliente). A superfície MCP e o fio não mudam (trava e golden iguais, salvo a versão na
+citação).
+
+### Acrescentado
+
+- Contêiner (`src/obtencao.ts`): `callTool` fecha cada chamada por `medirChamada`, que lê
+  `currentRetrieval()` ainda dentro do coletor, num `finally` (sucesso, `isError` e
+  exceção), e guarda `{ tool, retrieval }` num registro em memória sob o id do pedido
+  (AsyncLocalStorage aberto por `src/http.ts` a partir do cabeçalho interno
+  `x-sih-obtencao-id`). Registro com TTL de 60 s, teto de 500 pedidos e de 50 medições por
+  pedido; sem id (stdio, testes) nada é guardado. Rota interna `GET /_obtencao/<id>`, fora
+  de `/mcp`, que devolve a lista e apaga a entrada.
+- Borda (`worker/src/obtencao.ts`, `worker/src/index.ts`): pedido com `tools/call` ganha um
+  id sorteado (`crypto.randomUUID()`) no cabeçalho interno — o que vier do cliente é
+  descartado —; depois de a resposta ter saído (em `waitUntil`), a borda lê
+  `/_obtencao/<id>` pelo mesmo stub e grava `blob11`/`double4`/`double5` de cada tool,
+  casada pelo nome e na ordem. Falha da leitura = `""`, 0, 0, sem lançar. A rota interna não
+  é alcançável de fora: o Worker só repassa ao contêiner o caminho fixo `/mcp`.
+
 ## [2.0.0] — 2026-12-04
 
 Tempo 1 do contrato de proveniência 2.0 (decisão do dono, 04/12/2026): a resposta ao
@@ -43,13 +67,11 @@ resposta (golden idêntico, salvo a versão na citação).
 - Telemetria da borda (`worker/src/analytics.ts`): a linha do Analytics Engine ganha as
   posições fixas do diagnóstico de obtenção da frota (`colunasDeObtencao` do
   `@sbissoli/mcp-telemetry` ^0.2.0): `blob11` = anomalias superadas, `double4` = idas à
-  origem, `double5` = tentativas; `double2`/`double3` = 0 (cache não medido aqui).
-  **Limitação deste servidor:** a medição nasce no contêiner (a ida ao canal `sih/cubos/`
-  do healthbr-data, `src/upstream.ts`), e o único canal entre ele e o Worker é a resposta
-  HTTP em SSE, cujos cabeçalhos saem antes de a tool rodar. Ler o `retrieval` do corpo seria
-  levar o dado pela resposta, justamente o que a 2.0 encerra — então a borda grava `""`, 0, 0
-  ("não mediu") em toda linha, de tool e de protocolo. `recordMessage` aceita a medição
-  (`obtencao`) para quando houver um canal fora da resposta.
+  origem, `double5` = tentativas; `double2`/`double3` = 0 (cache não medido aqui). A
+  medição nasce no contêiner (a ida ao canal `sih/cubos/` do healthbr-data,
+  `src/upstream.ts`) e a borda não a lê do corpo da resposta (seria levar o dado pela
+  resposta, o que a 2.0 encerra); o canal que a traz até a borda por fora da resposta
+  chegou na 2.0.1.
 
 ### Interno
 

@@ -19,6 +19,9 @@
  *   GET /healthz          — 200 com versão e anos em cache; NÃO abre o DuckDB
  *                           nem baixa nada (é o que o Worker sonda antes de
  *                           encaminhar).
+ *   GET /_obtencao/<id>   — INTERNA (2.0.1): a medição de obtenção das tools do
+ *                           pedido `<id>`, lida uma vez pela borda para a
+ *                           telemetria (src/obtencao.ts). Nunca na resposta.
  *
  * POR QUE `createMcpHandler`, E NÃO `server.connect(transport)` + `handleRequest`.
  * Até 25/09/2026 era o segundo — o caminho LEGADO do SDK: só a era 2025, sem
@@ -45,6 +48,7 @@ import { createMcpHandler } from "@modelcontextprotocol/server";
 
 import { closeDatabase, getAvailableYears } from "./db/duckdb.js";
 import { startFreshnessCheck } from "./freshness.js";
+import { comPedido, idDoCabecalho, OBTENCAO_HEADER, respostaDaRotaObtencao } from "./obtencao.js";
 import { unknownCursorErrorFromText } from "./pagination.js";
 import { SERVER_VERSION } from "./provenance.js";
 import { createServer, SERVER_NAME } from "./server.js";
@@ -87,6 +91,13 @@ function reapresentado(req: IncomingMessage, corpo: Buffer): NodeIncomingMessage
 }
 
 async function handleMcp(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  // Canal lateral da obtenção (src/obtencao.ts): o handler roda no escopo do id
+  // que a borda mandou, e cada chamada de tool guarda a medição sob ele. Sem
+  // cabeçalho (fora da borda), nada é guardado.
+  await comPedido(idDoCabecalho(req.headers[OBTENCAO_HEADER]), () => handleMcpNoPedido(req, res));
+}
+
+async function handleMcpNoPedido(req: IncomingMessage, res: ServerResponse): Promise<void> {
   if (req.method !== "POST") {
     await serveMcp(req, res);
     return;
@@ -110,6 +121,18 @@ const httpServer = createHttpServer((req, res) => {
 
   if (url.pathname === "/healthz") {
     sendJson(res, 200, { status: "ok", server: SERVER_NAME, version: SERVER_VERSION, cached_years: getAvailableYears() });
+    return;
+  }
+
+  // Rota INTERNA do canal lateral da obtenção: a borda a lê uma vez, depois que
+  // a resposta saiu. Não é pública — o Worker só repassa /mcp ao contêiner.
+  const obtencao = respostaDaRotaObtencao(url.pathname);
+  if (obtencao) {
+    if (req.method !== "GET") {
+      sendJson(res, 405, { error: "method not allowed" });
+      return;
+    }
+    sendJson(res, 200, obtencao);
     return;
   }
 
