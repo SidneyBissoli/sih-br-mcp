@@ -19,6 +19,12 @@ seguinte. Não tinham release no GitHub em 08/10/2026 (só tag e npm): 0.15.5, 0
 de dados pelo `rebuild-cubes.yml`, antes de o produtor migrar para o healthbr-data na
 0.11.0 — são publicações de dados, não do servidor.
 
+## [Unreleased]
+
+### Changed
+
+- **Sentinela dos `overrides` do npm**, pela peça comum (`@sbissoli/mcp-tool-tests` 0.6.0, `suiteDosOverrides`): o teste `overrides-sentinela.test.ts` reprova, dizendo qual remover, quando o terceiro consertou e um override ficou redundante, ou ninguém mais puxa a dependência. Todo remendo de terceiro passa a ter quem avise que pode sair (pedido do dono, 05/12/2026).
+
 ## [2.1.0] — 2026-12-04
 
 Liga o contrato de proveniência 2.0 (tempo 2; decisão do dono de 04/12/2026): a resposta
