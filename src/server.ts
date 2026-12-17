@@ -22,6 +22,7 @@ import {
   type jsonSchemaValidator,
 } from "@modelcontextprotocol/server";
 import { CfWorkerJsonSchemaValidator } from "@modelcontextprotocol/server/validators/cf-worker";
+import { espelharTituloNasAnotacoes } from "@sbissoli/mcp-surface/anotacoes";
 
 import { announceServedVersions } from "./discover.js";
 import { SERVER_VERSION } from "./provenance.js";
@@ -142,6 +143,11 @@ export function createServer(): McpServer {
   // ver src/discover.ts. Antes das tools: se o SDK mudar por baixo, o servidor
   // falha ao construir e não meio-construído.
   announceServedVersions(server);
+
+  // O Claude Connectors Directory lê o título de exibição em
+  // `annotations.title` (política 5E), não no `title` da tool: a peça comum
+  // repete um no outro, antes de qualquer registro.
+  espelharTituloNasAnotacoes(server);
 
   for (const tool of tools) {
     server.registerTool(

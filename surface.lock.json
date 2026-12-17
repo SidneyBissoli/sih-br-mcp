@@ -1,8 +1,8 @@
 {
   "$comentario": "Impressão digital da superfície (@sbissoli/mcp-surface). Não editar à mão: `npm run surface:lock` regrava, e só aceita superfície nova sob versão nova.",
   "declarada": {
-    "versao": "2.1.0",
-    "sha256": "fd2adc2bf62bd3266d3f61ce770ee01780e026391b7306d5e22b16cc2c4b4020",
+    "versao": "2.2.0",
+    "sha256": "83612861fc044e4abe679fc7ad643988ae2ad4d7d1b7cce9f15f459c8351f1bb",
     "conteudo": {
       "initialize": {
         "capabilities": {
@@ -36,7 +36,8 @@
             "destructiveHint": false,
             "idempotentHint": true,
             "openWorldHint": false,
-            "readOnlyHint": true
+            "readOnlyHint": true,
+            "title": "Classificar CID-10 como CSAP"
           },
           "description": "Classifica um ou mais códigos CID-10 como CSAP ou não. Retorna o grupo CSAP correspondente se aplicável. Aceita as duas notações do mesmo código — `J18.1` (OMS) e `J181` (SIH) — com a mesma resposta. Código que NÃO é CID-10 não é classificado: volta com `is_csap: null` e `error` próprio, nunca `false` (que afirmaria que a condição existe e não é sensível). Só CID-10: os códigos CID-9 de 6 dígitos do SIH de 1992–1997 são classificados no build pela lista derivada (src/data/csap-groups-cid9.json), não por esta ferramenta.",
           "inputSchema": {
@@ -379,7 +380,8 @@
             "destructiveHint": false,
             "idempotentHint": true,
             "openWorldHint": false,
-            "readOnlyHint": true
+            "readOnlyHint": true,
+            "title": "Tendências comparativas de ICSAP"
           },
           "description": "Análise temporal comparativa de ICSAP entre UFs ou grupos CSAP. Calcula tendências, variação anual e identifica melhores/piores desempenhos. Para `percentage` e `count` valem todos os anos do SIH (desde 1992); `rate_per_10k` exige população e aceita só os anos de get_available_years.population_years. Em 1992–1997 a ICSAP vem de lista CID-9 DERIVADA e não oficial (g03 e g05 não comparáveis com 1998+) e `uf` é a UF do arquivo — ver as `notes`. Percentual no universo do pacote R csapAIH por padrão (`universe`): fora do numerador e do denominador as internações por procedimento obstétrico, parto e longa permanência.",
           "inputSchema": {
@@ -889,7 +891,8 @@
             "destructiveHint": false,
             "idempotentHint": true,
             "openWorldHint": false,
-            "readOnlyHint": true
+            "readOnlyHint": true,
+            "title": "Comparação entre UFs e regiões"
           },
           "description": "Compara internações entre UFs ou regiões do Brasil. Gera rankings e identifica variações regionais. `uf` é a UF de RESIDÊNCIA do paciente de 1998 em diante (não a do hospital); em 1992–1997, a UF do arquivo (estabelecimento) — ver get_available_years.uf_basis e as `notes`.",
           "inputSchema": {
@@ -1306,7 +1309,8 @@
             "destructiveHint": false,
             "idempotentHint": true,
             "openWorldHint": false,
-            "readOnlyHint": true
+            "readOnlyHint": true,
+            "title": "Anos disponíveis e frescor dos cubos"
           },
           "description": "Retorna os anos que as ferramentas respondem (todos os publicados no canal de cubos, baixados sob demanda) e o frescor dos cubos em relação ao espelho healthbr-data (`freshness.status`: current, stale, unknown, pending ou disabled; quando stale, lista por ano as partições reeditadas pelo MS, regeneradas, retiradas ou novas na janela). Por ano, o que muda entre as eras do SIH: `race_available` (raça/cor só de 2008), `cid_revision` (9 = CID-9 de 6 dígitos em 1992–1997, 10 = CID-10; 1997 tem as duas), `icsap_list_revision` (cid9-derivada, não oficial, em 1992–1997), `uf_basis` (arquivo em 1992–1997, residencia de 1998), `municipality_available`, `currency` e `records_date_imputed`.",
           "inputSchema": {
@@ -2082,7 +2086,8 @@
             "destructiveHint": false,
             "idempotentHint": true,
             "openWorldHint": false,
-            "readOnlyHint": true
+            "readOnlyHint": true,
+            "title": "Taxas de internação por população"
           },
           "description": "Calcula taxas de internação por população. A taxa sai em `rate`, na base declarada em `rate_per` (1000, 10000 ou 100000; default 100000). Denominador lido de dois arquivos, informados em get_available_years.population_years: projeções do IBGE por idade simples de 2000 em diante (pop_uf.parquet) e, de 1991 a 1999, população por faixa etária quinquenal somada dos municípios (pop_uf_agregado.parquet) — antes de 2000 o recorte por idade só vale nos limites das faixas (age_min múltiplo de 5, age_max terminado em 4 ou 9, ou 80+). A resposta diz qual arquivo serviu a cada ano (population_source) e avisa quando mistura os dois.",
           "inputSchema": {
@@ -2807,7 +2812,8 @@
             "destructiveHint": false,
             "idempotentHint": true,
             "openWorldHint": false,
-            "readOnlyHint": true
+            "readOnlyHint": true,
+            "title": "Séries temporais de internações"
           },
           "description": "Retorna séries temporais de internações (mensal ou anual). Útil para análise de tendências e sazonalidade. O ano e o mês são os da INTERNAÇÃO (DT_INTER), não a competência de faturamento; o ano mais recente cresce até a janela dele fechar (AIH faturada com atraso), e o DATASUS reedita arquivos de competências passadas — cada número é a versão do download do espelho. Série desde 1992; em 1992–1997 `uf` é a UF do arquivo (estabelecimento) e as internações sem data na fonte (1992-01..04 e 1993-01) entram no mês de faturamento — ver get_available_years e as `notes`.",
           "inputSchema": {
@@ -3244,7 +3250,8 @@
             "destructiveHint": false,
             "idempotentHint": true,
             "openWorldHint": false,
-            "readOnlyHint": true
+            "readOnlyHint": true,
+            "title": "Internações do SUS com filtros"
           },
           "description": "Consulta dados de internações hospitalares do SUS com filtros flexíveis. Permite agregar por múltiplas dimensões (UF, CID, sexo, idade, raça, ano/mês). Raça/cor só existe de 2008 em diante: em 1998–2007 `race` é nulo (ver get_available_years.race_available). Série desde 1992: em 1992–1997 o diagnóstico é CID-9 decodificado por tabela (`cid_group` = categoria de 3 dígitos, `cid_chapter` = capítulo CID-10 equivalente; agrupar por `cid_revision` separa 9 e 10 — 1997 tem os dois), onde `uf` é a UF do ARQUIVO (estabelecimento). De 1998 em diante `uf` é a UF de RESIDÊNCIA do paciente (o 'local de residência' do TabNet, não o 'local de internação'): quem mora numa UF e foi internado em outra conta na UF onde mora. `value` é nominal na moeda da época em toda a série — ver get_available_years (uf_basis, currency) e as `notes` da resposta. `exclusion` (agrupável) marca as internações fora do universo do % ICSAP do csapAIH (procedimento_obstetrico, parto, longa_permanencia; nula = dentro).",
           "inputSchema": {
@@ -3884,7 +3891,8 @@
             "destructiveHint": false,
             "idempotentHint": true,
             "openWorldHint": false,
-            "readOnlyHint": true
+            "readOnlyHint": true,
+            "title": "Internações por condições sensíveis (ICSAP)"
           },
           "description": "Consulta internações por Condições Sensíveis à Atenção Primária (ICSAP). Permite filtros por grupo CSAP, UF, município, sexo, idade e raça. Raça/cor só existe de 2008 em diante: em 1998–2007 `race` é nulo (ver get_available_years.race_available). Série desde 1992: em 1992–1997 a ICSAP vem de lista CID-9 DERIVADA e não oficial (g03 e g05 não comparáveis com 1998+), `uf` é a UF do arquivo (estabelecimento) e `municipality_code` é nulo; de 1998 em diante, `uf` e `municipality_code` são os de RESIDÊNCIA do paciente — ver get_available_years (icsap_list_revision, uf_basis) e as `notes`. Percentual no universo do pacote R csapAIH por padrão (`universe`): fora do numerador e do denominador as internações por procedimento obstétrico, parto e longa permanência.",
           "inputSchema": {
@@ -4502,7 +4510,8 @@
             "destructiveHint": false,
             "idempotentHint": true,
             "openWorldHint": false,
-            "readOnlyHint": true
+            "readOnlyHint": true,
+            "title": "Indicadores de ICSAP"
           },
           "description": "Calcula indicadores de ICSAP: percentual (ICSAP/Total×100). Métricas-chave para avaliar a Atenção Primária. Agrupar por raça só faz sentido de 2008 em diante: em 1998–2007 `race` é nulo (ver get_available_years.race_available). Em 1992–1997 a ICSAP vem de lista CID-9 DERIVADA e não oficial (g03 e g05 não comparáveis com 1998+) e `uf` é a UF do arquivo — ver as `notes`. Percentual no universo do pacote R csapAIH por padrão (`universe`): fora do numerador e do denominador as internações por procedimento obstétrico, parto e longa permanência.",
           "inputSchema": {
@@ -4986,7 +4995,8 @@
             "destructiveHint": false,
             "idempotentHint": true,
             "openWorldHint": false,
-            "readOnlyHint": true
+            "readOnlyHint": true,
+            "title": "Capítulos da CID-10"
           },
           "description": "Lista os 22 capítulos da CID-10 com seus códigos e faixas de diagnóstico. Os cubos de 1992–1997 (diagnóstico em CID-9) trazem `cid_chapter` como o capítulo CID-10 equivalente (mapa por categoria em src/data/cid9-chapters.json).",
           "inputSchema": {
@@ -5282,7 +5292,8 @@
             "destructiveHint": false,
             "idempotentHint": true,
             "openWorldHint": false,
-            "readOnlyHint": true
+            "readOnlyHint": true,
+            "title": "Grupos CSAP (Portaria 221/2008)"
           },
           "description": "Lista os 19 grupos de Condições Sensíveis à Atenção Primária (CSAP) conforme Portaria MS/SAS 221/2008. Retorna código, nome e códigos CID-10 de cada grupo.",
           "inputSchema": {
@@ -5665,7 +5676,8 @@
             "destructiveHint": false,
             "idempotentHint": true,
             "openWorldHint": false,
-            "readOnlyHint": true
+            "readOnlyHint": true,
+            "title": "Ranking dos grupos CSAP"
           },
           "description": "Gera ranking dos 19 grupos CSAP por número de internações, dias de internação ou valor. Identifica principais causas evitáveis. Em 1992–1997 a ICSAP vem de lista CID-9 DERIVADA e não oficial (g03 e g05 não comparáveis com 1998+) e `value` é nominal na moeda da época — ver as `notes`. Universo do pacote R csapAIH por padrão (`universe`): fora as internações por procedimento obstétrico, parto e longa permanência.",
           "inputSchema": {

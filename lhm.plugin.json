@@ -1,7 +1,7 @@
 {
   "identifier": "sidneybissoli-sih-br-mcp",
   "name": "DATASUS SIH/SUS — Brazil Hospital Admissions (AIH) MCP",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "icon": "🏥",
   "description": "Servidor MCP do DATASUS SIH/SUS: internações hospitalares do Brasil (AIH, 1992–2025) — causas CID-10 e CID-9, séries mensais, ICSAP e taxas por UF e município, sem baixar .dbc nem usar TabNet. Brazilian hospital admissions (SIH/SUS) MCP server: ICD-10 causes, monthly series, ambulatory-care-sensitive conditions (ICSAP) and rates by state and municipality, with source, data vintage and citation on every answer. Hosted on Cloudflare (Streamable HTTP, no auth) or local stdio via npm.",
   "author": "Sidney da Silva Pereira Bissoli",
@@ -403,6 +403,7 @@
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Grupos CSAP (Portaria 221/2008)",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -699,6 +700,7 @@
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Capítulos da CID-10",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -1475,6 +1477,7 @@
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Anos disponíveis e frescor dos cubos",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2115,6 +2118,7 @@
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Internações do SUS com filtros",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2552,6 +2556,7 @@
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Séries temporais de internações",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -2969,6 +2974,7 @@
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Comparação entre UFs e regiões",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -3587,6 +3593,7 @@
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Internações por condições sensíveis (ICSAP)",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -4071,6 +4078,7 @@
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Indicadores de ICSAP",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -4538,6 +4546,7 @@
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Ranking dos grupos CSAP",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -4881,6 +4890,7 @@
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Classificar CID-10 como CSAP",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -5606,6 +5616,7 @@
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Taxas de internação por população",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -6116,6 +6127,7 @@
         "additionalProperties": false
       },
       "annotations": {
+        "title": "Tendências comparativas de ICSAP",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
