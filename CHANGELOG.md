@@ -21,6 +21,13 @@ de dados pelo `rebuild-cubes.yml`, antes de o produtor migrar para o healthbr-da
 
 ## [Unreleased]
 
+## [2.2.0] — 2026-12-17
+
+### Added
+
+- **`annotations.title` nas 12 ferramentas**, igual ao `title` de cada uma. O Claude Connectors Directory lê o título de exibição ali (política do diretório, item 5E) e listaria as 12 como "Missing title annotation". Vem da peça comum (`@sbissoli/mcp-surface/anotacoes`, 0.8.0), não de cópia local; `tests/anotacoes.test.ts` prova pelo `tools/list` com forma de cliente. `@sbissoli/mcp-surface` passa de `devDependencies` a `dependencies`, porque o contêiner e o `npx` importam o caminho em runtime.
+- **`PRIVACY.md`**, a partir do modelo comum (`templates/privacy` do mcp-br-commons): o que a telemetria da borda grava (ferramenta, desfecho e classe do erro, país e organização da rede, idas ao canal de dados), sem IP nem conteúdo de consulta. O que se grava não mudou; o repositório não tinha política.
+
 ### Changed
 
 - **Sentinela dos `overrides` do npm**, pela peça comum (`@sbissoli/mcp-tool-tests` 0.6.0, `suiteDosOverrides`): o teste `overrides-sentinela.test.ts` reprova, dizendo qual remover, quando o terceiro consertou e um override ficou redundante, ou ninguém mais puxa a dependência. Todo remendo de terceiro passa a ter quem avise que pode sair (pedido do dono, 05/12/2026).
